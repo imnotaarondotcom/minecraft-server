@@ -7,7 +7,7 @@ Shared modded Minecraft **1.20.1** server repository (**Forge `47.4.10`**) conta
 ## Prerequisites
 
 * **Java 17 (64-bit):** Required for Minecraft 1.20.1 / Forge `47.4.10` (newer versions such as Java 21 or Java 25 will cause mixin/ASM crashes).
-* **RAM:** At least **8–12 GB** free system memory (default allocation in `user_jvm_args.txt` is `-Xmx12G`).
+* **RAM:** At least **8–12 GB** free system memory (default allocation in `user_jvm_args.txt` is `-Xmx12G`) --> u can adjust this to like 4G (4gb) or 6G (6gb) if ur running out of ram.
 * **Git** installed locally.
 
 ---
