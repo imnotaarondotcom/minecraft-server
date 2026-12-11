@@ -1,0 +1,44 @@
+
+#辉石矿洞世界生成。只装饰现成洞穴表面，不新挖空洞。
+#噪声盐不开放配置，避免整合包误改导致同种子矿洞错位。
+[glintstone_caves]
+	#大尺度噪声单元格（chunk）。越大 → 同色辉石地带斑块越大。
+	#Range: 1.0 ~ 64.0
+	region_noise_cell_size_chunks = 6.0
+	#chunk 门控噪声单元格。1 ≈ 每 chunk 独立抽样；再大则矿洞更易连成片。
+	#Range: 0.25 ~ 16.0
+	chunk_noise_cell_size_chunks = 1.0
+	#大尺度噪声阈值 [0,1]。调高 → 辉石地带更稀有。
+	#Range: 0.0 ~ 1.0
+	region_presence_threshold = 0.7
+	#地带内 chunk 门控阈值 [0,1]。调高 → 矿洞更稀疏。
+	#Range: 0.0 ~ 1.0
+	chunk_decorate_threshold = 0.66
+	#扫描洞穴表面的最低 Y（方块绝对高度）。
+	#Range: -64 ~ 320
+	scan_min_y = -56
+	#扫描洞穴表面的最高 Y（方块绝对高度）。
+	#Range: -64 ~ 320
+	scan_max_y = 48
+	#合格 chunk 内囊状矿洞数量。1 = 一 chunk 一处。
+	#Range: 0 ~ 8
+	pockets_per_chunk = 1
+	#囊心搜索步长（方块）。调小更不容易漏细缝，世界生成更慢。
+	#Range: 1 ~ 8
+	pocket_center_scan_stride = 2
+	#囊状矿洞半径（方块）。调小更袖珍；调大更容易沿隧道铺开。
+	#Range: 1 ~ 32
+	pocket_radius_blocks = 6
+	#囊内邻接空气的石头被换成水晶块的概率 [0,1]。
+	#Range: 0.0 ~ 1.0
+	surface_block_chance = 0.41999998688697815
+	#水晶块表面再插完整水晶簇的概率 [0,1]。
+	#Range: 0.0 ~ 1.0
+	surface_cluster_on_block_chance = 0.47999998927116394
+	#仍是石头的表面插水晶簇的概率 [0,1]。
+	#Range: 0.0 ~ 1.0
+	surface_cluster_on_stone_chance = 0.07999999821186066
+	#单 chunk 水晶簇硬上限。
+	#Range: 0 ~ 512
+	max_clusters_per_chunk = 64
+

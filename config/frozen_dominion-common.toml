@@ -1,0 +1,1439 @@
+#The Frostwalker's Band turns away ONE freeze in a block of ice (the ice prisons, Frosty's
+#rime, Velkhar's ice) off its wearer; this is how many seconds it needs before it can do it
+#again. A full set of Aquamirae's Abyssal armour or Cataclysm's Cursium armour turns every
+#such freeze away, whatever this says.
+#Range: 5 ~ 3600
+freezeWardSeconds = 60
+
+#How the fight behaves. Must match across a server.
+[fight]
+	#Leave players in creative and spectator alone when the tornado pulls.
+	#The funnel sets velocity rather than adding it, specifically so that
+	#knockback resistance cannot ignore it - which also means a creative
+	#player gets dragged around like anyone else. Off = it grabs them too.
+	tornadoSparesCreative = true
+	#Let the seismic cleave smash the fortress's own blocks.
+	#It breaks whatever stands in its path - trees, ice, snow, stone -
+	#but the fortress is ninety per cent ordinary stone, so
+	#left on, every fight carves new holes through the throne hall
+	#for good. Off by default: the arena survives the boss. The sealed
+	#blocks of the outer shell are unbreakable either way.
+	cleaveBreaksFortress = false
+	#Eye of the Storm (Velkhar's last phase): while two Storm Anchors are open, an arc of
+	#lightning runs out of each along the outer ring of floes and sweeps half of it -
+	#jump it or be thrown. A trial (W154): off unless you want more going on up there.
+	stormAnchorArcs = false
+	#Eye of the Storm (Velkhar's last phase): he throws Storm Orbs off his wand - slow balls
+	#of caged lightning that drift across the floes, arc at whoever is near and burst on touch.
+	#Off: up there he keeps only his pillars, his beam and his thunder.
+	stormOrbs = true
+	#Velkhar's blade strings: in the Storm Blade and the Twin Blades faces his cuts may run
+	#into set sequences of three to five (a leap and its cut, a rising cut, a hop back or a
+	#feint to your flank, the next cut from there). Each cut keeps its own tell; the cuts
+	#after the first deal 85%. Off: every cut stands alone, as before.
+	velkharBladeStrings = true
+	#How often a cut that can open a string does (0-1), with at least eight seconds between strings.
+	#Range: 0.0 ~ 1.0
+	velkharBladeStringChance = 0.4
+	#Eye of the Storm (Velkhar's last phase): ticks between his casts of Thunder Pillars (the
+	#violet columns that rise out of a marked ring on the ice). 200 = one cast every ten
+	#seconds with one player; with more up there it is this divided by their number, but
+	#never under stormEyeBeamMinIntervalTicks.
+	#Range: 20 ~ 6000
+	stormEyeBeamIntervalTicks = 200
+	#Eye of the Storm: the shortest the pillars' clock gets however many players are up
+	#there (120 = six seconds).
+	#Range: 20 ~ 6000
+	stormEyeBeamMinIntervalTicks = 120
+	#Eye of the Storm: how many Thunder Pillars a cast raises, and the most that may be
+	#marked or burning at once. 1 = a single pillar at a time.
+	#Range: 1 ~ 6
+	stormEyeBeamMaxActive = 1
+	#The dodge roll (X by default): a few blocks along the way you move, untouchable
+	#for the moment of it. Off = nobody can roll - the server refuses it and tells
+	#every client, so the key does nothing; unbinding it is not needed.
+	combatRoll = true
+	#The Hollow Magus's stone volley turns the players' walking round while it lasts
+	#(W back, S forward, A right, D left - the Disoriented effect). Off = it does not.
+	disorientEnabled = true
+	#The tormentor Rimeweaver's circle (the horned priest) closing on a player turns their walking round
+	#(the Disoriented effect: W back, S forward, A right, D left). Off = it does not.
+	#PL: Krag rogatego Szronotkacza (Dreczyciela), zamykajac sie na graczu, odwraca mu chodzenie
+	#(efekt Zawrot glowy). Wylaczone = nie.
+	rimeweaverTormentorDisorient = true
+	#How long the tormentor's circle disorients, in ticks (70 = 3.5 s).
+	#PL: Jak dlugo krag Dreczyciela odwraca chodzenie, w tickach (70 = 3,5 s).
+	#Range: 1 ~ 1200
+	rimeweaverTormentorDisorientTicks = 70
+	#The plain Rimeweaver's circle (the weaver, not the tormentor or the warden) closing on a player
+	#takes every beneficial effect off them, other mods' too. Off = it does not.
+	#PL: Krag zwyklego Szronotkacza (Tkacza), zamykajac sie na graczu, zdejmuje z niego wszystkie
+	#pozytywne efekty, takze z innych modow. Wylaczone = nie.
+	rimeweaverWeaverDispel = true
+	#The circle of the warden Rimeweaver (the mitred priest), closing on a player, locks their hotbar slot
+	#(the Hotbar Lock effect: no scroll wheel, no keys 1-9, no hand swap; the inventory still works).
+	#His bolts do not. Off = the circle does not lock it (it is still drawn and does the rest).
+	#PL: Krag Szronotkacza-Straznika (w mitrze), zamykajac sie na graczu, blokuje mu zmiane slotu paska
+	#(efekt Zablokowany pasek: bez rolki, klawiszy 1-9 i zamiany rak; ekwipunek dziala). Pociski nie blokuja.
+	#Wylaczone = krag nie blokuje paska (nadal sie pojawia i dziala jak u innych).
+	rimeweaverWardenHotbarLock = true
+	#How long the warden's circle locks the hotbar, in ticks (60 = 3 s).
+	#PL: Jak dlugo krag Straznika blokuje pasek, w tickach (60 = 3 s).
+	#Range: 1 ~ 1200
+	rimeweaverWardenHotbarLockTicks = 60
+	#How often the warden Rimeweaver draws his circle, in ticks (240 = 12 s; the plain one 200, the tormentor 140).
+	#PL: Jak czesto Szronotkacz-Straznik rzuca krag, w tickach (240 = 12 s; zwykly 200, Dreczyciel 140).
+	#Range: 40 ~ 2400
+	rimeweaverWardenRingTicks = 240
+
+#Damage multipliers. 1.0 is as shipped. See the class note:
+#an attack's own multiplier and its phase multiplier both apply.
+[damage]
+
+	#Applied to every blow he lands in that phase.
+	[damage.phases]
+		#Shield and greatsword.
+		#Range: 0.0 ~ 100.0
+		phase1 = 1.0
+		#Stormblade.
+		#Range: 0.0 ~ 100.0
+		phase2 = 1.0
+		#Twin blades. Already the sharpest stretch at 1.0.
+		#Range: 0.0 ~ 100.0
+		phase2_5 = 1.0
+		#Hollow Magus. Also the phase whose blows pierce armour.
+		#Range: 0.0 ~ 100.0
+		phase3 = 1.0
+
+	#Individual attacks.
+	[damage.attacks]
+		#The gauntlet combo, and everything scaled off it.
+		#Range: 0.0 ~ 100.0
+		combo = 1.0
+		#Bash, shield wall and riposte.
+		#Range: 0.0 ~ 100.0
+		shieldBash = 1.0
+		#The punish for greed on his guard.
+		#Range: 0.0 ~ 100.0
+		shieldPunish = 1.0
+		#The shove.
+		#Range: 0.0 ~ 100.0
+		shieldPulse = 1.0
+		#The charge across the hall.
+		#Range: 0.0 ~ 100.0
+		spinCharge = 1.0
+		#Chain drag and the blow on the end of it.
+		#Range: 0.0 ~ 100.0
+		chainPull = 1.0
+		#The stomp, before distance falloff.
+		#Range: 0.0 ~ 100.0
+		groundStomp = 1.0
+		#The lane that splits the floor.
+		#Range: 0.0 ~ 100.0
+		riftStomp = 1.0
+		#Thrust, dash slash and the teleport strike.
+		#Range: 0.0 ~ 100.0
+		shadowStrike = 1.0
+		#The lift.
+		#Range: 0.0 ~ 100.0
+		risingSlash = 1.0
+		#The thrown greatsword.
+		#Range: 0.0 ~ 100.0
+		bladeThrow = 1.0
+		#One crystal of the barrage out of his chest.
+		#Range: 0.0 ~ 100.0
+		heartBarrage = 1.0
+		#The slam. Enormous by design - it is the thing you do not eat.
+		#Range: 0.0 ~ 100.0
+		slam = 1.0
+		#The third-phase beam, per damage tick.
+		#Range: 0.0 ~ 100.0
+		beam = 1.0
+		#One splinter of the two rings. Forty-five go out.
+		#Range: 0.0 ~ 100.0
+		ringShards = 1.0
+
+	#His projectiles. These carry no guaranteed minimum, so armour
+	#already reduces them fully.
+	[damage.projectiles]
+		#The doom blade.
+		#Range: 0.0 ~ 100.0
+		doomBlade = 1.0
+		#The blade out of the floor.
+		#Range: 0.0 ~ 100.0
+		graveBlade = 1.0
+		#The thrown boulder.
+		#Range: 0.0 ~ 100.0
+		iceBoulder = 1.0
+		#The shadow shard.
+		#Range: 0.0 ~ 100.0
+		shadowShard = 1.0
+		#One orb of the four-orb barrage.
+		#Range: 0.0 ~ 100.0
+		iceOrb = 1.0
+
+#Multiplayer. The keepers, the Lamplighter, the Vault Warden, the Ice Monstrosity
+#and Velkhar count the players fighting them (alive, not creative or spectator,
+#within 40 blocks) and grow with them. Counted when they wake and again when
+#someone joins; it only ever goes up during a fight. Alone, nothing changes.
+[party]
+	#Turn the whole thing on or off.
+	enabled = true
+	#Extra max health per player past the first, as a share of its base.
+	#0.5 = two players face 150%, four face 250%. Its damage ceilings grow alike.
+	#Range: 0.0 ~ 10.0
+	healthPerPlayer = 0.5
+	#Whether its blows also grow with the party (by damagePerPlayer). Off by default:
+	#a party faces more health, never harder hits.
+	scaleDamage = false
+	#Extra damage per player past the first, on everything of its that hits a player.
+	#Only used when scaleDamage is true.
+	#Range: 0.0 ~ 10.0
+	damagePerPlayer = 0.1
+	#Never counts more players than this.
+	#Range: 1 ~ 64
+	maxCounted = 8
+	#Its attacks come for every player: the Monstrosity's avalanche and Velkhar's
+	#judgment swords for each, the Aurochs chains charges, the Priestess's requiem
+	#and the Shepherd's herd grow with the party.
+	extraAttacks = true
+	#Every eight seconds it turns on whoever has dealt it the most, if its
+	#current target has barely touched it.
+	focusTopDamage = true
+	#Each player who fought it gets their own trophy (only they can pick it up).
+	#Keys stay single. Velkhar's hoard is one chest however many fought him
+	#(for a copy of its loot for everyone, use Lootr).
+	personalTrophies = true
+
+#Against gear from other mods that makes the citadel trivial: the minibosses cannot be
+#burst down past their mechanics, and their blows (and the Vault Warden's) still land through
+#any armour. Velkhar and the Monstrosity are left out: their blows assume such gear already.
+#damageCapsEnabled, capsFollowHealth and capMultiplier reach every boss's ceilings, theirs too.
+[hardness]
+	#The most one blow takes off a miniboss outside its open windows (after its armour),
+	#times its party health factor. Its windows (stunned, spent, its core bare) lift it.
+	#Range: 1.0 ~ 10000.0
+	minibossHitCap = 16.0
+	#The most a miniboss loses in one second outside its windows (same rules).
+	#Range: 1.0 ~ 10000.0
+	minibossSecondCap = 24.0
+	#While a miniboss's window is shut (the Forge Overseer not opened, the Priestess not spent, the
+	#Aurochs and the Bone Lord on their feet, Frosty's teeth not in the floor, the Ice Monstrosity
+	#in its prison not on its knee), the two ceilings above times this: 0.2 lets a fifth through.
+	#The Shade Shepherd's shrink with his herd instead. 1 = as before 03.11.2026.
+	#Range: 0.01 ~ 1.0
+	minibossClosedCapFactor = 0.2
+	#Velkhar as the Hollow Magus on the ground: his ceilings (a blow, a second) times this, except
+	#for a few seconds after a star the players sent back strikes him. 0.25 lets a quarter through;
+	#1 = no difference (as before 03.11.2026).
+	#Range: 0.01 ~ 1.0
+	magusClosedCapFactor = 0.25
+	#The Turnkey in his hall (not one out of an egg), above his last ring: the most he loses in one
+	#second, and so in one blow (after his armour), times his party health factor. 16 before 25.11.2026, 3 until 26.11.2026.
+	#Range: 0.1 ~ 10000.0
+	turnkeyCap = 3.2
+	#... and while his window is open - his lantern brought down (after the manacle's haul, or as the
+	#lantern mill's last blow) and no player struck by it: his boss bar turns yellow. The most one blow
+	#takes then (after his armour), times his party health factor. 4.8 (a blow and a second) until 30.11.2026.
+	#Range: 0.1 ~ 10000.0
+	turnkeyWindowHitCap = 15.0
+	#... and the most he loses in one second (20 ticks) while that window is open, times his party health factor.
+	#Range: 0.1 ~ 10000.0
+	turnkeyWindowSecondCap = 30.0
+	#How long that window stays open, in ticks (20 = a second); it shuts early when he begins his next attack.
+	#Range: 0 ~ 1200
+	turnkeyWindowTicks = 50
+	#The ceilings on what one blow, and one second, may take off our bosses: the minibosses, the
+	#Vault Warden, the Ice Monstrosity, Velkhar (and the Storm Eye's anchors), and the wild ones out
+	#of spawn eggs. Off removes every one of them; their own mechanics (guards, open windows,
+	#armour, phases) stay.
+	damageCapsEnabled = true
+	#Every ceiling grows with the health other mods give a boss: one with three times the health
+	#this mod gives it (its own, times its party scaling) lets three times as much through a blow
+	#and a second, so a mob-scaling or difficulty mod does not make the fight last longer.
+	#It never lowers a ceiling.
+	capsFollowHealth = true
+	#Multiplies every ceiling (minibossHitCap and minibossSecondCap too): 2 lets twice as much
+	#through a blow and a second, 0.5 half as much.
+	#Range: 0.1 ~ 1000.0
+	capMultiplier = 1.0
+	#Shattering: how many points more a single blow may take off a boss when struck with the
+	#enchanted weapon in hand (flat, whatever the level). Frostbite lifts nothing.
+	#Range: 0.0 ~ 100.0
+	shatteringCapBonus = 1.0
+	#Draw the Ice Monstrosity's charge lane on the floor - the strip of frost that shows, a second
+	#before it runs, where it will run. Off (the default): it charges as before, its line still
+	#fixed a second before the run, but nothing shows it - read its windup. Server side.
+	#PL: Pas szronu na posadzce pokazujący, gdzie Monstrualność za chwilę zaszarżuje. Wyłączone
+	#(domyślnie): szarża działa jak dotąd, tylko bez podglądu toru - czytaj jej zamach.
+	monstrosityChargeTelegraph = false
+	#Least ticks between two of the Ice Monstrosity's charges (from one's start to the next), and
+	#how long into a fight before its first: nothing - a vortex, a cooldown - brings one sooner.
+	#Its fury's second run, straight after the first, is the same charge. Server side.
+	#PL: Najmniejszy odstęp (ticki) między szarżami Monstrualności i czas od początku walki do
+	#pierwszej. Druga szarża z furii, tuż po pierwszej, liczy się jako ta sama.
+	#Range: 0 ~ 6000
+	monstrosityChargeGapTicks = 300
+	#The least of a boss's blow that reaches a player whatever protects them - armour,
+	#enchantments, resistance, other mods' damage reduction - as a share of the blow.
+	#Full vanilla netherite with Protection IV leaves about 0.13; 0 turns this off.
+	#A shield that blocks the blow still blocks all of it.
+	#Range: 0.0 ~ 1.0
+	bossDamageFloor = 0.2
+	#The least, in health points (2 = one heart), that a blow of the citadel's garrison -
+	#Frostbound Sentinel, Rimeweaver, Stillbow, Frostmaw, Vault Warden, Frost Skeleton,
+	#Shade - takes off a player whatever protects them. Never more than the blow itself;
+	#a shield that blocks it still blocks all of it. 0 turns this off.
+	#Range: 0.0 ~ 20.0
+	garrisonDamageFloor = 2.0
+	#The same least blow for the Frost Skeletons alone (1 = half a heart) - in place of
+	#garrisonDamageFloor for them. 0 turns it off.
+	#Range: 0.0 ~ 20.0
+	skeletonDamageFloor = 1.0
+	#Boss blows grow with a player's maximum health over the vanilla twenty, to this
+	#power: damage x (maxHealth / 20) ^ scaling. 0 turns it off; 1 keeps every blow the
+	#same share of anyone's health.
+	#Range: 0.0 ~ 1.0
+	bossHealthScaling = 0.75
+	#...but never more than this many times the blow.
+	#Range: 1.0 ~ 100.0
+	bossHealthScalingMax = 4.0
+	#What a boss gets back each time a fight with it is given up - its gate goes up because nobody
+	#is left shut in with it alive (dead, or risen at the shrine by the door with a Vigil Shard):
+	#this share of its greatest health. Its phase and its hall stay as the fight left them.
+	#1.0 makes the court's keepers and the Lamplighter whole again outright, asleep at their post.
+	#0 heals nothing. Velkhar is never touched.
+	#PL: Ile zdrowia boss odzyskuje po kazdej przegranej probie (krata idzie w gore, bo w sali nie
+	#zostal nikt zywy): taka czesc maksymalnego zdrowia, domyslnie 20%. 1.0 = pelny reset strazni-
+	#kow (od nowa, uspieni na swoim miejscu). Velkhara nie dotyczy.
+	#Range: 0.0 ~ 1.0
+	bossHealOnDefeat = 0.2
+
+#The players' side: the weapons this mod gives. For packs whose other gear hits far harder.
+#1.0 is as shipped. Must match across a server.
+[weapons]
+	#Multiplies the weapons' own blows: a melee weapon's attack damage, as its
+	#tooltip shows it (tempering and other mods' bonuses are added on top, unscaled),
+	#and the arrows of the bows (Everfrost, Kingsrime, Last Watch).
+	#PL: Mnoży obrażenia samych broni: obrażenia ataku broni do walki wręcz (opis
+	#przedmiotu pokazuje nową wartość; hartowanie i premie innych modów dochodzą
+	#bez mnożenia) i strzały łuków.
+	#Range: 0.0 ~ 100.0
+	weaponDamage = 1.0
+	#Multiplies their skills' damage and that of what they call up: Throne's Bane,
+	#Sovereign's Lament, the Kingsrime Blade and Bow, the Bow of the Last Watch, the
+	#Staff of the Hollow King (its spells and shades), the Wand of the Dead (its
+	#skeletons), the Femur of the Chase, the Shield King's Bulwark, Winter's Horn,
+	#Sovereign's Signet, Hollow Breath and the Rimebound Focus. Armour set bonuses
+	#are not touched.
+	#PL: Mnoży obrażenia umiejętności tych broni i tego, co przywołują (cienie
+	#Kostura Pustego Króla, szkielety Różdżki Umarłych). Premii z zestawów zbroi
+	#nie zmienia.
+	#Range: 0.0 ~ 100.0
+	weaponSkillDamage = 1.0
+	#Rimebound Focus held in the main hand: its share of Iron's Spells' Ice Spell Power
+	#(0.05 = +5%, a multiplier on the base; only with Iron's Spells installed).
+	#PL: Rimebound Focus w glownej rece: premia do Ice Spell Power z Iron's Spells
+	#(0.05 = +5%; tylko z zainstalowanym Iron's Spells).
+	#Range: 0.0 ~ 1.0
+	rimeboundFocusIcePower = 0.05
+
+#Everfrost and Kingsrime armour against ordinary hostile mobs. Must match across a server.
+[armour]
+	#Everfrost Rimeguard: layers a blow from a servant of the winter adds to the charge (max 5).
+	#PL: Everfrost Rimeguard: ile warstw dodaje cios slugi zimy (maks. 5).
+	#Range: 0 ~ 5
+	everfrostRimeguardServantGain = 2
+	#Everfrost Rimeguard: layers a blow from any other hostile mob adds.
+	#PL: Everfrost Rimeguard: ile warstw dodaje cios kazdego innego wrogiego moba.
+	#Range: 0 ~ 5
+	everfrostRimeguardVanillaGain = 1
+	#Everfrost Rimeguard: ticks between two layers gained from ordinary mobs, so a horde cannot fill it at once.
+	#PL: Everfrost Rimeguard: tickow miedzy warstwami od zwyklych mobow, by horda nie nabila od razu.
+	#Range: 0 ~ 1200
+	everfrostRimeguardVanillaCooldown = 20
+	#Everfrost Rimeguard: ticks of Slowness I the discharge puts on an ordinary hostile mob, per layer.
+	#PL: Everfrost Rimeguard: tickow Slowness I od wyladowania na zwyklym wrogim mobie, za warstwe.
+	#Range: 0 ~ 200
+	everfrostDischargeSlowPerLayer = 30
+	#Everfrost Rimeguard: the most ticks of that slowness.
+	#PL: Everfrost Rimeguard: maksymalnie tickow tego spowolnienia.
+	#Range: 0 ~ 1200
+	everfrostDischargeSlowMax = 100
+	#Everfrost Hoarfrost Skin: ticks of Slowness I and Frostbite on a hostile mob that strikes the wearer by hand (bosses: Frostbite only). 0 turns it off.
+	#PL: Szronowa skora: tickow Slowness I i Ukaszenia Mrozu na wrogim mobie, ktory uderzy noszacego wrecz (bossy tylko Ukaszenie). 0 = wylaczone.
+	#Range: 0 ~ 600
+	everfrostFrostSkinTicks = 40
+	#Everfrost Hoarfrost Skin: ticks before the same mob can be chilled again.
+	#PL: Szronowa skora: tickow, zanim ten sam mob zostanie ponownie schlodzony.
+	#Range: 0 ~ 1200
+	everfrostFrostSkinCooldown = 40
+	#Kingsrime Winter's Command: blocks round the wearer in which hostile mobs (not bosses, not winter's servants) are slowed while Rimeguard holds a layer (Slowness II when full). 0 turns it off.
+	#PL: Aura Zimy Kingsrime: promien w blokach, w ktorym wrogie moby (nie bossy, nie slugi zimy) sa spowolnione, gdy Rimeguard ma warstwe (Slowness II przy pelnej). 0 = wylaczone.
+	#Range: 0.0 ~ 16.0
+	kingsrimeAuraRadius = 4.0
+	#Kingsrime Winter's Command: ticks between refreshes of the slowness.
+	#PL: Aura Zimy: tickow miedzy odswiezeniem spowolnienia.
+	#Range: 2 ~ 200
+	kingsrimeAuraRefresh = 20
+	#Kingsrime Winter's Command: ticks between two rings of ice drawn on the floor while it works.
+	#PL: Aura Zimy: tickow miedzy pierscieniami lodu na ziemi.
+	#Range: 20 ~ 1200
+	kingsrimeAuraRing = 40
+	#Kingsrime rime harvest: the charge at which an ordinary hostile mob the wearer kills adds a layer.
+	#PL: Zniwo szronu Kingsrime: od jakiego ladunku zabity zwykly mob dodaje warstwe.
+	#Range: 1 ~ 5
+	kingsrimeHarvestMinCharge = 3
+	#Kingsrime rime harvest: ticks between two layers gained so.
+	#PL: Zniwo szronu: tickow miedzy dwiema takimi warstwami.
+	#Range: 0 ~ 6000
+	kingsrimeHarvestCooldown = 100
+
+#Relics with numbers of their own. Must match across a server.
+[relics]
+	#Voice of Winter: the share of max health it takes while worn.
+	#PL: Glos Zimy: jaka czesc maks. zdrowia zabiera, gdy jest zalozony.
+	#Range: 0.0 ~ 0.9
+	voiceHealthCost = 0.05
+	#Voice of Winter, Winter's Execution: blows by hand on a foe with Frostbite are always
+	#critical, and a critical blow is this much stronger again (1.0 = +100%: 1.5 x 2 = x3).
+	#Bosses still keep their damage caps.
+	#PL: Zimowa Egzekucja: ciosy wrecz we wroga z Ukaszeniem Mrozu zawsze krytyczne, a krytyk
+	#jeszcze o tyle mocniejszy (1.0 = +100%). Limity obrazen bossow zostaja.
+	#Range: 0.0 ~ 10.0
+	voiceCritBonus = 1.0
+	#Voice of Winter, Mark of Winter: a foe with Frostbite killed by the wearer passes it on
+	#to the foes within this many blocks. 0 turns it off.
+	#PL: Znak Zimy: zabity wrog z Ukaszeniem Mrozu przekazuje je wrogom w tylu blokach.
+	#Range: 0.0 ~ 32.0
+	voiceMarkRadius = 6.0
+	#Voice of Winter, Winter Song: blows on frostbitten or frozen foes that fill it.
+	#PL: Zimowa Piesn: ile trafien we wrogow z Ukaszeniem Mrozu lub zamrozonych ja laduje.
+	#Range: 1 ~ 500
+	voiceSongHits = 20
+	#Winter Song: how far its wave reaches, in blocks.
+	#PL: Zimowa Piesn: zasieg fali w blokach.
+	#Range: 1.0 ~ 48.0
+	voiceSongRadius = 12.0
+	#Winter Song: ticks the foes in it stay frozen (bosses are never frozen).
+	#PL: Zimowa Piesn: ile tickow wrogowie zostaja zamrozeni (bossowie nigdy).
+	#Range: 0 ~ 600
+	voiceSongFreezeTicks = 60
+	#Winter Song: ticks after it for which the singer's blows are stronger.
+	#PL: Zimowa Piesn: ile tickow po niej ciosy gracza sa mocniejsze.
+	#Range: 0 ~ 1200
+	voiceSongEmpowerTicks = 120
+	#Winter Song: what those blows are multiplied by (bosses keep their damage caps).
+	#PL: Zimowa Piesn: mnoznik tych ciosow (limity obrazen bossow zostaja).
+	#Range: 1.0 ~ 20.0
+	voiceSongDamage = 3.0
+	#Winter Song: ticks before it can be sung again.
+	#PL: Zimowa Piesn: odnowienie w tickach.
+	#Range: 0 ~ 72000
+	voiceSongCooldown = 1200
+	#Winter Song: the blow of the wave itself - its damage to every foe in reach, as the singer's skill
+	#(times weapons.weaponSkillDamage; bosses keep their damage caps). 0 = the wave only freezes.
+	#PL: Zimowa Piesn: cios samej fali - obrazenia dla kazdego wroga w zasiegu, jak umiejetnosc gracza
+	#(razy weapons.weaponSkillDamage; bossowie zachowuja limity obrazen). 0 = fala tylko zamraza.
+	#Range: 0.0 ~ 10000.0
+	voiceSongBurstDamage = 60.0
+	#Winter Song: the wave's blow is this many times harder on a foe already frozen solid (brittle ice).
+	#PL: Zimowa Piesn: cios fali tyle razy mocniejszy we wroga juz zamrozonego na lod (kruchy lod).
+	#Range: 1.0 ~ 10.0
+	voiceSongShatter = 1.5
+	#The Shield King's Bulwark's pulse (sneak + use): its damage to each foe the ring reaches
+	#(times weapons.weaponSkillDamage; bosses keep their damage caps).
+	#PL: Fala Bastionu Krola Tarczy (skradanie + uzycie): obrazenia dla kazdego wroga w pierscieniu.
+	#Range: 0.0 ~ 1000.0
+	bulwarkPulseDamage = 6.0
+	#The Bulwark's pulse: ticks before it can be thrown again.
+	#PL: Fala Bastionu: odnowienie w tickach.
+	#Range: 0 ~ 72000
+	bulwarkPulseCooldown = 500
+	#Kingsrime Aegis, Rime Return: the most rime (damage blocked) it can hold.
+	#PL: Egida Kingsrime, Odbicie Szronu: maks. szronu (zablokowanych obrazen) do zgromadzenia.
+	#Range: 1 ~ 1000
+	kingsrimeAegisStoreMax = 40
+	#Kingsrime Aegis, Rime Return: the radius of the wave of ice the next melee blow releases.
+	#PL: Egida Kingsrime, Odbicie Szronu: promien fali lodu uwalnianej nastepnym ciosem wrecz.
+	#Range: 0.5 ~ 16.0
+	kingsrimeAegisBurstRadius = 3.5
+	#Kingsrime Aegis, Rime Return: ticks the rime is kept after the last block.
+	#PL: Egida Kingsrime, Odbicie Szronu: ile tickow szron trwa po ostatnim bloku.
+	#Range: 1 ~ 72000
+	kingsrimeAegisWindowTicks = 100
+	#Kingsrime Aegis, Rime Return: ticks a foe is frozen solid by a perfect block (bosses never are).
+	#PL: Egida Kingsrime, Odbicie Szronu: na ile tickow doskonaly blok zamraza wroga (bossow nigdy).
+	#Range: 0 ~ 1200
+	kingsrimeAegisPerfectFreezeTicks = 40
+	#Brannoc's Hare-Foot: false turns off what it does (its small bonus to speed stays).
+	#PL: Zajecza Lapka Brannoca: false wylacza jej dzialanie (mala premia do szybkosci zostaje).
+	brannocEnabled = true
+	#Brannoc's Hare-Foot: a blow by hand on a foe whose back is turned to the wearer is this much
+	#stronger (0.35 = +35%). Bosses still keep their damage caps.
+	#PL: Lapka Brannoca: cios wrecz we wroga odwroconego plecami tyle mocniejszy (0.35 = +35%).
+	#Limity obrazen bossow zostaja.
+	#Range: 0.0 ~ 10.0
+	brannocBackBonus = 0.35
+	#Brannoc's Hare-Foot: the wearer's own arrow or bolt into a foe's back, this much stronger.
+	#PL: Lapka Brannoca: wlasna strzala/belt gracza w plecy wroga tyle mocniejsza.
+	#Range: 0.0 ~ 10.0
+	brannocShotBonus = 0.15
+	#Brannoc's Hare-Foot: how many degrees from where a foe's body faces the striker must be for
+	#the blow to count as from behind (120 = the 120-degree wedge at its back; 90 = anywhere behind).
+	#PL: Lapka Brannoca: ile stopni od kierunku, w ktory patrzy cialo wroga, musi stac gracz, zeby
+	#cios liczyl sie jako w plecy (120 = klin 120 stopni za plecami).
+	#Range: 90.0 ~ 180.0
+	brannocBackAngle = 120.0
+	#Brannoc's Hare-Foot, its price: blows and shots into a foe's face (within 60 degrees of where
+	#it faces) this much weaker (0.10 = -10%).
+	#PL: Lapka Brannoca, cena: ciosy i strzaly wrogowi w twarz (60 stopni od kierunku patrzenia)
+	#tyle slabsze (0.10 = -10%).
+	#Range: 0.0 ~ 0.9
+	brannocFrontPenalty = 0.1
+	#Brannoc's Hare-Foot, its price: after a blow from behind the wearer is open - every blow a
+	#living thing lands on them this much harder (0.25 = +25%), for brannocExposedTicks.
+	#PL: Lapka Brannoca, cena: po ciosie w plecy gracz jest odsloniety - kazdy cios w niego tyle
+	#mocniejszy (0.25 = +25%) przez brannocExposedTicks.
+	#Range: 0.0 ~ 10.0
+	brannocExposedTaken = 0.25
+	#Brannoc's Hare-Foot: ticks the wearer stays open after a blow from behind (0: never).
+	#PL: Lapka Brannoca: ile tickow gracz zostaje odsloniety po ciosie w plecy (0: wcale).
+	#Range: 0 ~ 1200
+	brannocExposedTicks = 60
+	#Crown of the Hollow King, King's Mark: every blow of yours on a foe lays a Mark (bosses too); at the full count it shatters.
+	#PL: Korona, Znak Krola: kazdy cios we wroga naklada Znak (takze na bossow); przy pelnej liczbie cel peka.
+	crownMarkEnabled = true
+	#King's Mark: how many Marks make a foe shatter.
+	#PL: Znak Krola: ile Znakow rozbija cel.
+	#Range: 2 ~ 20
+	crownMarkStacks = 5
+	#King's Mark: ticks the Marks last, renewed by each blow.
+	#PL: Znak Krola: ile tickow trwaja Znaki (odnawiane ciosem).
+	#Range: 20 ~ 2400
+	crownMarkTicks = 200
+	#King's Mark on a boss: the share of its max health the shattering blow takes on top (its damage caps still hold).
+	#PL: Znak Krola na bossie: dodatkowa czesc maks. zdrowia przy pekniecu (limity obrazen bossa zostaja).
+	#Range: 0.0 ~ 1.0
+	crownMarkBossShare = 0.03
+	#Frostheart Totem, Death's Return: the blow that would have killed you goes back to who struck it, as cold.
+	#PL: Totem, Odbicie smierci: smiertelny cios wraca do napastnika jako zimno.
+	totemReflectEnabled = true
+	#Death's Return: the most it can deal (bosses keep their damage caps).
+	#PL: Odbicie smierci: najwiecej obrazen (limity bossow zostaja).
+	#Range: 0.0 ~ 1000.0
+	totemReflectMax = 20.0
+	#Frostheart Totem: a night slept through in a bed thaws a cracked totem whole.
+	#PL: Totem: przespana noc w lozku odmraza spekany totem.
+	totemThawBySleep = true
+	#Sovereign's Signet, Ice Anchor: a step leaves an anchor where you set off; the recall key takes you back to it.
+	#PL: Sygnet, Lodowa kotwica: skok zostawia kotwice w miejscu startu; klawisz powrotu cofa do niej.
+	signetAnchorEnabled = true
+	#Ice Anchor: ticks it waits for the recall.
+	#PL: Lodowa kotwica: ile tickow czeka na powrot.
+	#Range: 10 ~ 1200
+	signetAnchorTicks = 100
+	#Warden's Lodestone, Magnetic Hook: sneak + use in hand throws a hook and pulls you to the block or creature it catches.
+	#PL: Kamien Straznika, Hak magnetyczny: Shift + PPM z reki przyciaga cie do trafionego bloku lub moba.
+	lodestoneHookEnabled = true
+	#Magnetic Hook: its reach in blocks.
+	#PL: Hak magnetyczny: zasieg w blokach.
+	#Range: 4.0 ~ 64.0
+	lodestoneHookRange = 20.0
+	#Magnetic Hook: ticks between two throws.
+	#PL: Hak magnetyczny: odnowienie w tickach.
+	#Range: 0 ~ 1200
+	lodestoneHookCooldown = 40
+	#Maren's Ember: raw meat and fish in your pack slowly cook, at the ember's cost.
+	#PL: Zar Maren: surowe mieso i ryby w ekwipunku powoli sie piecza kosztem zaru.
+	emberCookEnabled = true
+	#Maren's Ember: ticks to cook one piece.
+	#PL: Zar Maren: ile tickow na jedna sztuke.
+	#Range: 20 ~ 6000
+	emberCookTicks = 160
+	#Maren's Ember: ember points one piece costs.
+	#PL: Zar Maren: ile punktow zaru kosztuje sztuka.
+	#Range: 0 ~ 100
+	emberCookCost = 2
+	#Maren's Ember: it cooks only while the ember is above this.
+	#PL: Zar Maren: piecze tylko gdy zar jest powyzej tej wartosci.
+	#Range: 0 ~ 100
+	emberCookMinEmber = 20
+	#Frostwalker's Band, Glide: sprinting on ice turns into a glide, and the foes you run into are thrown aside.
+	#PL: Opaska Mroznego Wedrowca, Slizg: sprint na lodzie zamienia sie w slizg, wpadniety wrog jest odrzucany.
+	bandSlideEnabled = true
+	#Glide: the fastest it goes (blocks a tick; a boat on packed ice goes about 0.8).
+	#PL: Slizg: najwieksza predkosc (bloki na tick).
+	#Range: 0.2 ~ 3.0
+	bandSlideSpeed = 0.75
+	#Glide: how hard a foe you run into is thrown.
+	#PL: Slizg: sila odrzutu wroga przy zderzeniu.
+	#Range: 0.0 ~ 5.0
+	bandSlideKnock = 0.9
+	#Glide: the damage of a foe run into at the slowest glide; it grows with the speed (times weapons.weaponSkillDamage; bosses keep their damage caps).
+	#PL: Slizg: obrazenia wroga, w ktorego wpadasz przy najwolniejszym slizgu; rosna z predkoscia (razy weapons.weaponSkillDamage; bossowie zachowuja limity obrazen).
+	#Range: 0.0 ~ 100.0
+	frostwalkerGlideDamageBase = 3.0
+	#Glide: the damage of a foe run into at the fastest glide (relics.bandSlideSpeed).
+	#PL: Slizg: obrazenia wroga przy najszybszym slizgu (relics.bandSlideSpeed).
+	#Range: 0.0 ~ 100.0
+	frostwalkerGlideDamageMax = 9.0
+	#Frostwalker's Band: walk on powder snow without sinking.
+	#PL: Opaska: chodzenie po sniegu pylowym bez zapadania sie.
+	bandPowderWalk = true
+	#Orvhar's Ring: a fall from higher than orvharFallMin also throws a shockwave where you land (the fall itself still hurts you as usual).
+	#PL: Pierscien Orvhara: upadek z wysokosci wiekszej niz orvharFallMin wywoluje tez fale przy ladowaniu (sam upadek rani cie jak zwykle).
+	orvharFallShockEnabled = true
+	#Orvhar's Ring: blocks of fall before the ring takes it.
+	#PL: Pierscien Orvhara: od ilu blokow upadku dziala.
+	#Range: 0.0 ~ 64.0
+	orvharFallMin = 3.0
+	#Orvhar's Ring: damage the landing wave deals to each foe per block of fall above orvharFallMin (0: none).
+	#PL: Pierscien Orvhara: obrazenia fali przy ladowaniu na kazdy blok upadku ponad orvharFallMin (0: brak).
+	#Range: 0.0 ~ 50.0
+	orvharFallDamage = 2.0
+	#Orvhar's Ring: the most the landing wave deals one foe.
+	#PL: Pierscien Orvhara: najwiecej obrazen fali na jednego wroga.
+	#Range: 1.0 ~ 1000.0
+	orvharFallDamageMax = 40.0
+	#Orvhar's Ring, its price: this much slower while worn (0.10 = -10%).
+	#PL: Pierscien Orvhara, cena: tyle wolniej, gdy noszony (0.10 = -10%).
+	#Range: 0.0 ~ 0.9
+	orvharSpeedPenalty = 0.1
+	#Lamplighter's Candle: a light round its wearer (an invisible light block that follows them and puts itself out).
+	#PL: Swieca Latarnika: swiatlo wokol noszacego (niewidzialny blok swiatla, ktory idzie za nim i sam gasnie).
+	candleLightEnabled = true
+	#Lamplighter's Candle: its wearer does not freeze in powder snow (the freezing powder snow lays is held at zero; Frostbite, Frozen Solid and bosses' cold are not touched).
+	#PL: Swieca Latarnika: noszacy nie zamarza w sniegu pylowym (zamrozenie od sniegu pylowego trzymane na zerze; Frostbite, Frozen Solid i chlod bossow bez zmian).
+	candleFreezeWard = true
+	#Lamplighter's Lifeline: the share of every fall's damage it takes off on top of its own protection (0.10 = -10%).
+	#PL: Linka Latarnika: ile obrazen od kazdego upadku odejmuje ponad swoja ochrone (0.10 = -10%).
+	#Range: 0.0 ~ 0.9
+	lifelineFallCut = 0.1
+	#Night Lens: how far foes are outlined for its wearer alone (client).
+	#PL: Soczewka Nocy: z jakiej odleglosci wrogowie maja obrys tylko dla noszacego (klient).
+	#Range: 4.0 ~ 64.0
+	lensRadius = 16.0
+	#Night Lens: a foe behind you within this many blocks is told by a sound and a line (0: never).
+	#PL: Soczewka Nocy: wrog za plecami w tylu blokach - dzwiek i napis (0: nigdy).
+	#Range: 0.0 ~ 32.0
+	lensBehindRadius = 6.0
+	#Hallevin's Smoked Glass: no Blindness and no Darkness take its wearer (the Warden's too).
+	#PL: Szkielko Hallevina: pelna odpornosc na Slepote i Ciemnosc (takze Wardena).
+	glassBlindImmune = true
+	#Hallevin's Smoked Glass: invisible creatures within this many blocks outlined for its wearer (0: none).
+	#PL: Szkielko Hallevina: niewidzialne moby w tylu blokach maja obrys dla noszacego (0: wcale).
+	#Range: 0.0 ~ 64.0
+	glassInvisibleRadius = 16.0
+	#Brannoc's Hare-Foot: after a dodge roll, your next blow by hand within this many ticks counts as from behind (0: never).
+	#PL: Lapka Brannoca: po uniku nastepny cios wrecz w tylu tickach liczy sie jak w plecy (0: nigdy).
+	#Range: 0 ~ 600
+	brannocRollTicks = 60
+	#Feast Ring: the most max health its variety adds (one a kind of food eaten; 0: none).
+	#PL: Pierscien Uczty: najwiecej dodatkowego zdrowia z roznorodnosci (0: wcale).
+	#Range: 0 ~ 40
+	feastVarietyMax = 10
+	#Feast Ring: ticks one kind of food eaten counts.
+	#PL: Pierscien Uczty: ile tickow liczy sie zjedzony rodzaj.
+	#Range: 200 ~ 72000
+	feastVarietyTicks = 24000
+	#Bridesmaid's Ribbon: the chance animals bred near its wearer give twins.
+	#PL: Wstazka Druhny: szansa na blizneta przy hodowli w poblizu noszacego.
+	#Range: 0.0 ~ 1.0
+	ribbonTwinChance = 0.25
+	#Bridesmaid's Ribbon: how near (blocks) the wearer must be.
+	#PL: Wstazka Druhny: jak blisko musi byc noszacy (bloki).
+	#Range: 1.0 ~ 64.0
+	ribbonTwinRadius = 8.0
+	#Elowen's Band: a dodge roll leaves an ice statue that bursts.
+	#PL: Obraczka Elowen: unik zostawia lodowy posag, ktory wybucha.
+	elowenStatueEnabled = true
+	#Elowen's statue: its burst's damage (bosses keep their damage caps).
+	#PL: Posag Elowen: obrazenia wybuchu.
+	#Range: 0.0 ~ 1000.0
+	elowenStatueDamage = 6.0
+	#Elowen's statue: its burst's reach (blocks).
+	#PL: Posag Elowen: zasieg wybuchu.
+	#Range: 0.5 ~ 16.0
+	elowenStatueRadius = 3.0
+	#Elowen's statue: ticks before it bursts (sooner if struck).
+	#PL: Posag Elowen: po ilu tickach wybucha (wczesniej gdy trafiony).
+	#Range: 1 ~ 400
+	elowenStatueFuse = 30
+	#Elowen's statue: ticks between two (its own, apart from the First Dance's).
+	#PL: Posag Elowen: odnowienie w tickach (osobne od Tanca).
+	#Range: 0 ~ 12000
+	elowenStatueCooldown = 500
+	#The First Dance (Elowen's Band and the Sovereign's Signet worn together): a dodge roll, or a blow that finds you running, leaves your ice statue that blooms - foes struck, thrown, frozen, and under the Signet's verdict.
+	#PL: Pierwszy Taniec (Obraczka Elowen i Sygnet Suwerena razem): unik albo cios w biegu zostawia twoj lodowy posag, ktory wybucha - wrogowie trafieni, odrzuceni, zamrozeni i pod Wyrokiem Sygnetu.
+	elowenDanceEnabled = true
+	#The First Dance: the bloom's damage to every foe in reach (a player's blow; bosses keep their caps).
+	#PL: Pierwszy Taniec: obrazenia wybuchu dla kazdego wroga w zasiegu.
+	#Range: 0.0 ~ 1000.0
+	elowenDanceDamage = 24.0
+	#The First Dance: the most the bloom takes off a boss (then its own caps).
+	#PL: Pierwszy Taniec: najwiecej obrazen wybuchu dla bossa (potem jego limity).
+	#Range: 0.0 ~ 1000.0
+	elowenDanceBossDamage = 8.0
+	#The First Dance: the bloom's reach (blocks).
+	#PL: Pierwszy Taniec: zasieg wybuchu (bloki).
+	#Range: 1.0 ~ 16.0
+	elowenDanceRadius = 6.0
+	#The First Dance: ticks the statue stands before it blooms (sooner if struck).
+	#PL: Pierwszy Taniec: po ilu tickach posag wybucha (wczesniej gdy trafiony).
+	#Range: 1 ~ 200
+	elowenDanceFuse = 16
+	#The First Dance: ticks between two.
+	#PL: Pierwszy Taniec: odnowienie w tickach.
+	#Range: 0 ~ 12000
+	elowenDanceCooldown = 400
+	#The First Dance: ticks a foe it throws stays frozen in ice where it lands (0: not frozen; 70 at most; never a boss).
+	#PL: Pierwszy Taniec: ile tickow odrzucony wrog stoi zamrozony w lodzie (0: wcale; najwyzej 70; nigdy boss).
+	#Range: 0 ~ 70
+	elowenDanceFreezeTicks = 60
+	#The First Dance: ticks of Speed III for the dancer (0: none).
+	#PL: Pierwszy Taniec: ile tickow Szybkosci III dla tanczacego (0: wcale).
+	#Range: 0 ~ 600
+	elowenDanceHasteTicks = 60
+	#The First Dance: ticks the dancer is untouchable at the step (as a roll's).
+	#PL: Pierwszy Taniec: ile tickow tanczacy jest nietykalny przy kroku (jak przy uniku).
+	#Range: 0 ~ 60
+	elowenDanceSafeTicks = 12
+	#The First Dance: what your blow on a foe under its verdict adds (once a foe; the ice it stands in breaks with it).
+	#PL: Pierwszy Taniec: ile dodaje twoj cios we wroga pod Wyrokiem (raz na wroga; jego lod peka razem z nim).
+	#Range: 0.0 ~ 1000.0
+	elowenDanceVerdictBonus = 16.0
+	#The First Dance: the same on a boss (then its own caps).
+	#PL: Pierwszy Taniec: to samo na bossie (potem jego limity).
+	#Range: 0.0 ~ 1000.0
+	elowenDanceVerdictBossBonus = 8.0
+	#The First Dance: ticks after the bloom its verdict can be carried out.
+	#PL: Pierwszy Taniec: ile tickow po wybuchu mozna wykonac Wyrok.
+	#Range: 20 ~ 1200
+	elowenDanceVerdictTicks = 140
+	#Fetter Link: the hold it breaks is thrown onto the nearest foe.
+	#PL: Ogniwo Kajdan: zdjety debuff przerzucany na najblizszego wroga.
+	fetterTransferEnabled = true
+	#Fetter Link: how far it looks for that foe (blocks).
+	#PL: Ogniwo Kajdan: zasieg szukania wroga (bloki).
+	#Range: 1.0 ~ 32.0
+	fetterTransferRadius = 8.0
+	#Fetter Link: ticks before it breaks a hold again when a boss is near (600 elsewhere).
+	#PL: Ogniwo Kajdan: odnowienie w tickach przy bossie (gdzie indziej 600).
+	#Range: 0 ~ 12000
+	fetterBossCooldown = 1200
+	#Shadowfleece: ticks of calm in the dark (no blow struck, none taken) before its invisibility comes back.
+	#PL: Runo Cienia: ile tickow spokoju w ciemnosci (bez ataku i bez ciosu), zanim wroci niewidzialnosc.
+	#Range: 0 ~ 1200
+	fleeceCalmTicks = 60
+	#Shadowfleece: within this many blocks an ordinary foe still finds its hidden wearer.
+	#PL: Runo Cienia: z tylu blokow zwykly wrog wciaz znajduje ukrytego noszacego.
+	#Range: 0.0 ~ 16.0
+	fleeceCloseRange = 3.0
+	#Fetter Link: ticks a lighter hold (Slowness II-III, frozen over fetterFrozenPercent, a web, the Ball and Chain) must last before it breaks.
+	#PL: Ogniwo Kajdan: ile tickow musi trwac lzejsze skrepowanie (Spowolnienie II-III, zamrozenie, pajeczyna).
+	#Range: 0 ~ 1200
+	fetterMediumWarmup = 20
+	#Fetter Link: ticks the lightest hold (a long Slowness I, Frostbite) must last before it breaks.
+	#PL: Ogniwo Kajdan: ile tickow musi trwac najlzejsze skrepowanie (dlugie Spowolnienie I, Odmrozenie).
+	#Range: 0 ~ 1200
+	fetterWeakWarmup = 80
+	#Fetter Link: ticks before it breaks again after a lighter hold (600 after a Slowness V / frozen through).
+	#PL: Ogniwo Kajdan: odnowienie po lzejszym skrepowaniu (po Spowolnieniu V / pelnym zamrozeniu 600).
+	#Range: 0 ~ 12000
+	fetterMediumCooldown = 900
+	#Fetter Link: ticks before it breaks again after the lightest hold.
+	#PL: Ogniwo Kajdan: odnowienie po najlzejszym skrepowaniu.
+	#Range: 0 ~ 12000
+	fetterWeakCooldown = 1200
+	#Fetter Link: how frozen (0-1, powder snow) counts as a lighter hold.
+	#PL: Ogniwo Kajdan: od jakiego stopnia zamrozenia (0-1) liczy sie skrepowanie.
+	#Range: 0.1 ~ 1.0
+	fetterFrozenPercent = 0.6
+	#Fetter Link: a long Slowness I or Frostbite also counts (as the lightest hold).
+	#PL: Ogniwo Kajdan: dlugie Spowolnienie I i Odmrozenie tez sie licza (najlzejsze).
+	fetterWeakEnabled = true
+	#Litany Beads: the Amen depends on what you did (blows, spells, blocks); false: always the freezing wave.
+	#PL: Rozaniec: Amen zalezy od tego, co robiles; false: zawsze fala zamrozenia.
+	litanyAmenVariants = true
+	#Litany Beads, the Amen of spells: the share of max mana given back (Iron's Spells).
+	#PL: Rozaniec, Amen zaklec: czesc maks. many oddana (Iron's Spells).
+	#Range: 0.0 ~ 1.0
+	litanyManaShare = 0.25
+	#Litany Beads, its price: foes within this many blocks come for you at the Amen.
+	#PL: Rozaniec, cena: wrogowie w tylu blokach przychodza po Amen.
+	#Range: 0.0 ~ 64.0
+	litanyCallRadius = 12.0
+	#Voice of Winter, the Voice's Chill: each of your blows on a foe adds a stack; each stack, more damage from you.
+	#PL: Glos Zimy, Zimno Glosu: kazdy twoj cios dodaje stos; kazdy stos to wiecej obrazen od ciebie.
+	voiceChillEnabled = true
+	#The Voice's Chill: damage a stack adds (bosses keep their damage caps).
+	#PL: Zimno Glosu: premia za stos.
+	#Range: 0.0 ~ 1.0
+	voiceChillPerStack = 0.05
+	#The Voice's Chill: the most stacks.
+	#PL: Zimno Glosu: najwiecej stosow.
+	#Range: 1 ~ 20
+	voiceChillMax = 5
+	#The Voice's Chill: ticks without a blow before the stacks go.
+	#PL: Zimno Glosu: po ilu tickach bez ciosu stosy znikaja.
+	#Range: 20 ~ 2400
+	voiceChillTicks = 160
+	#Winter Song: water sources freeze to ice and lava sources to cobblestone in its reach (never near a boss).
+	#PL: Zimowa Piesn: zrodla wody zamarzaja w lod, lawy w bruk (nigdy przy bossie).
+	voiceSongFreezesFluids = true
+	#Winter Song: the allies within its reach strike this many times harder for voiceSongAllyTicks.
+	#PL: Zimowa Piesn: sojusznicy w zasiegu bija tyle razy mocniej.
+	#Range: 1.0 ~ 10.0
+	voiceSongAllyMultiplier = 1.5
+	#Winter Song: ticks the allies' blows stay stronger.
+	#PL: Zimowa Piesn: ile tickow trwa premia sojusznikow.
+	#Range: 0 ~ 1200
+	voiceSongAllyTicks = 120
+	#Powder Master's Lamp, Ember Flare: seconds between two flares.
+	#PL: Lampa Mistrza Prochu, Rozblysk zaru: sekundy miedzy dwoma rozblyskami.
+	#Range: 1 ~ 600
+	lampFlareCooldown = 20
+	#Ember Flare: how far its cone of embers reaches (blocks; 70 degrees wide).
+	#PL: Rozblysk zaru: zasieg stozka (bloki; 70 stopni).
+	#Range: 1.0 ~ 32.0
+	lampFlareRange = 6.0
+	#Ember Flare: seconds what it catches burns. It never sets blocks alight.
+	#PL: Rozblysk zaru: ile sekund plonie trafiony. Blokow nie podpala.
+	#Range: 0 ~ 60
+	lampFlareBurn = 4
+	#Powder Master's Lamp, Detonator: how near the thrower's lit dynamite must be (blocks).
+	#PL: Zapalnik: jak blisko musi byc zapalony dynamit rzucajacego (bloki).
+	#Range: 1.0 ~ 128.0
+	lampDetonateRange = 24.0
+	#Powder Master's Lamp held or worn: its own Night Vision (Darkness is kept off either way).
+	#PL: Lampa trzymana/noszona daje Widzenie w ciemnosci (Ciemnosc zdjeta zawsze).
+	lampNightVision = true
+	#Powder Master's Lamp held or worn: dynamic light - level 15 at the head and in satellite light blocks round them.
+	#PL: Lampa trzymana/noszona: dynamiczne swiatlo - poziom 15 przy glowie i w blokach-satelitach wokol.
+	lampLightEnabled = true
+	#Powder Master's Lamp: how far the satellite lights stand from the carrier (blocks); the light reaches about this + 14.
+	#PL: Lampa: w jakiej odleglosci od noszacego stoja satelity swiatla (bloki); swiatlo siega ok. tyle + 14.
+	#Range: 4 ~ 16
+	lampLightRadius = 8
+	#Powder Master's Lamp: how many satellite lights (0-6: east, west, south, north, up, down).
+	#PL: Lampa: ile satelitow swiatla (0-6: wschod, zachod, poludnie, polnoc, gora, dol).
+	#Range: 0 ~ 6
+	lampLightSatellites = 6
+	#Powder Master's Lamp: how far its flame finds a hidden catch of the citadel (blocks).
+	#PL: Lampa: z jakiej odleglosci plomien wskazuje ukryty mechanizm sekretu (bloki).
+	#Range: 4.0 ~ 48.0
+	lampSecretRange = 24.0
+	#Dynamite: ticks its fuse burns (20 = 1 s).
+	#PL: Dynamit: ile tickow pali sie lont (20 = 1 s).
+	#Range: 10 ~ 600
+	dynamiteFuse = 60
+	#Dynamite: its blast's reach (blocks). It breaks no block and lights no block.
+	#PL: Dynamit: zasieg wybuchu (bloki). Nie niszczy i nie podpala blokow.
+	#Range: 0.5 ~ 16.0
+	dynamiteRadius = 3.0
+	#Dynamite: damage at the middle of the blast (down to 40% at its edge).
+	#PL: Dynamit: obrazenia w srodku wybuchu (na skraju 40%).
+	#Range: 0.0 ~ 1000.0
+	dynamiteDamage = 10.0
+	#Dynamite: the share of it a player takes - the thrower too (0.25 = a quarter; 0 = none).
+	#PL: Dynamit: jaka czesc obrazen dostaje gracz, takze rzucajacy (0.25 = cwierc; 0 = nic).
+	#Range: 0.0 ~ 1.0
+	dynamitePlayerDamage = 0.25
+	#Dynamite: seconds what the blast catches burns.
+	#PL: Dynamit: ile sekund plonie trafiony wybuchem.
+	#Range: 0 ~ 60
+	dynamiteBurn = 3
+	#Dynamite thrown from the hand: its speed at the weakest throw (blocks/tick; 0.3 = about 4 blocks).
+	#PL: Dynamit rzucany z reki: predkosc najslabszego rzutu (bloki/tick; 0.3 = ok. 4 bloki).
+	#Range: 0.05 ~ 3.0
+	dynamiteThrowMin = 0.3
+	#Dynamite thrown from the hand: its speed wound up to the full (blocks/tick; 1.2 = about 35 blocks).
+	#PL: Dynamit rzucany z reki: predkosc pelnego rzutu (bloki/tick; 1.2 = ok. 35 blokow).
+	#Range: 0.05 ~ 3.0
+	dynamiteThrowMax = 1.2
+	#Dynamite: ticks the right button is held for the full throw (16 = 0.8 s).
+	#PL: Dynamit: ile tickow trzymac prawy przycisk do pelnej sily rzutu (16 = 0,8 s).
+	#Range: 1 ~ 100
+	dynamiteChargeTicks = 16
+	#Idwal's dynamite thrown back from the hand: how much the throw is turned towards his cart when
+	#the player looks within 40 degrees of it (0 = none, the throw goes where one looks; 0.5 = half way).
+	#PL: Dynamit Idwala odrzucony z reki: o ile rzut skreca ku wagonikowi, gdy gracz patrzy w promieniu
+	#40 stopni od niego (0 = wcale, leci tam, gdzie patrzysz; 0.5 = w polowie).
+	#Range: 0.0 ~ 0.5
+	dynamiteAimAssist = 0.0
+	#Idwal's dynamite, phase 1: ticks its fuse burns once it is down (20 = 1 s; the flight comes on top).
+	#PL: Dynamit Idwala, faza 1: ile tickow pali sie lont po upadku (20 = 1 s; lot dochodzi do tego).
+	#Range: 10 ~ 600
+	idwalDynamiteFuseP1 = 100
+	#Idwal's dynamite, phase 2: ticks its fuse burns once it is down.
+	#PL: Dynamit Idwala, faza 2: ile tickow pali sie lont po upadku.
+	#Range: 10 ~ 600
+	idwalDynamiteFuseP2 = 90
+	#Idwal's dynamite, phase 3: ticks its fuse burns once it is down.
+	#PL: Dynamit Idwala, faza 3: ile tickow pali sie lont po upadku.
+	#Range: 10 ~ 600
+	idwalDynamiteFuseP3 = 80
+	#A burning stick caught with right click (Idwal's or a player's): at least this many ticks left
+	#to throw it (its own fuse kept when longer).
+	#PL: Zlapany palacy sie dynamit (Idwala albo gracza): co najmniej tyle tickow na rzut
+	#(zostaje jego wlasny lont, gdy dluzszy).
+	#Range: 1 ~ 600
+	dynamiteCatchFuse = 80
+
+#The citadel's defenders. Must match across a server.
+[court]
+	#How much of a player's Iron's Spells mana the Rimeweaver's circle burns as it closes on
+	#them: 1.0 all of it, 0 none (then everyone caught gets the frozen hands below).
+	#PL: Ile many z Iron's Spells wypala krag Szronotkacza graczowi, ktory nie wyszedl z niego
+	#przed zamknieciem: 1.0 cala, 0 nic (wtedy kazdy zlapany dostaje skute dlonie).
+	#Range: 0.0 ~ 1.0
+	rimeweaverManaBurn = 1.0
+	#For whoever the circle catches with little or no mana to lose (no Iron's Spells, or under
+	#20): ticks for which what they hold in either hand cannot be used - no shield, no bow, no
+	#food or potion, no weapon skill - nor changed: the hotbar slot stays, the hands are not
+	#swapped. 0 turns it off.
+	#PL: Kto ma malo many albo wcale (bez Iron's Spells lub ponizej 20): przez tyle tickow
+	#przedmiotow w obu rekach nie da sie uzyc - tarczy, luku, jedzenia, mikstury, zdolnosci
+	#broni - ani zmienic: slot paska stoi, rak nie da sie zamienic. 0 wylacza.
+	#Range: 0 ~ 400
+	rimeweaverFrozenHands = 60
+	#What the Rimeweaver's circle takes from the greatest health of every player it closes on (the
+	#Drained effect), together with the mana burn or the frozen hands: 0.2 is a fifth, 0 nothing.
+	#It does not stack - a second circle only renews the time.
+	#PL: Ile maksymalnego zycia zabiera krag Szronotkacza kazdemu graczowi, na ktorym sie zamyka
+	#(efekt Wyssanie), razem ze spaleniem many albo skutymi dlonmi: 0,2 to piata czesc, 0 nic.
+	#Nie sumuje sie - kolejny krag tylko odnawia czas.
+	#Range: 0.0 ~ 0.9
+	rimeweaverDrainPct = 0.2
+	#How long the Drained effect lasts, in ticks (300 = 15 seconds). 0 turns the effect off.
+	#PL: Jak dlugo trwa efekt Wyssanie, w tickach (300 = 15 sekund). 0 wylacza efekt.
+	#Range: 0 ~ 6000
+	rimeweaverDrainTicks = 300
+	#Idwal the Exile: each of his rides over a bridge (out of a gate to the far one) has one steady speed
+	#of a class drawn with these weights - slow (0.18-0.22 blocks a tick), middling (0.26-0.32), fast
+	#(0.42-0.48) - in his first phase; the two below in his second and third.
+	#PL: Idwal Wygnaniec: kazdy przejazd mostem ma jedna stala predkosc z klasy losowanej z tymi wagami -
+	#wolny (0,18-0,22 bloku/tick), sredni (0,26-0,32), szybki (0,42-0,48) - w 1. fazie; nizej 2. i 3. faza.
+	idwalRideWeightsP1 = [30, 45, 25]
+	#... in his second phase (slow, middling, fast).
+	#PL: ... w 2. fazie (wolny, sredni, szybki).
+	idwalRideWeightsP2 = [20, 45, 35]
+	#... in his third phase (slow, middling, fast).
+	#PL: ... w 3. fazie (wolny, sredni, szybki).
+	idwalRideWeightsP3 = [10, 40, 50]
+	#Idwal the Exile: what one of his sticks sent back takes off him when it goes off within 3 blocks of
+	#his cart - a share of his greatest health, past every damage ceiling (half as much again on the
+	#cart's nose; a player's own dynamite three quarters of it). He is never stunned.
+	#PL: Idwal Wygnaniec: ile zabiera jego odrzucony dynamit, ktory wybuchnie do 3 blokow od wagonika -
+	#czesc maksymalnego zdrowia, ponad wszystkie limity obrazen (w przod wagonika o polowe wiecej; wlasny
+	#dynamit gracza trzy czwarte tego). Nic go nie oglusza.
+	#Range: 0.0 ~ 1.0
+	idwalDynamiteHitPct = 0.1
+	#Idwal the Exile: a stick sent back that goes off by his cart in the last idwalDynamitePerfectTicks of
+	#its fuse (thrown late, with no time to spare) takes this many times what a plain one does.
+	#PL: Idwal Wygnaniec: laska odeslana, ktora wybuchnie przy jego wagoniku w ostatnich
+	#idwalDynamitePerfectTicks lontu (rzucona pozno, bez zapasu czasu), zadaje tyle razy wiecej.
+	#Range: 1.0 ~ 10.0
+	idwalDynamitePerfectMult = 2.0
+	#Idwal the Exile: the window of a perfect return - its fuse's last ticks.
+	#PL: Idwal Wygnaniec: okno perfekcyjnego odeslania - ostatnie ticki lontu.
+	#Range: 0 ~ 40
+	idwalDynamitePerfectTicks = 4
+	#Idwal the Exile: the most everything but dynamite (blades, arrows, spells, other mods' weapons,
+	#effects) takes off him together in one second; grown with a party's health and the damage
+	#ceilings' settings (hardness). Only dynamite breaks through.
+	#PL: Idwal Wygnaniec: najwiecej, ile wszystko poza dynamitem (bron biala, luki, czary, bronie innych
+	#modow, efekty) zabiera mu razem w ciagu sekundy; rosnie ze zdrowiem druzyny i ustawieniami limitow
+	#(hardness). Przebija go tylko dynamit.
+	#Range: 0.0 ~ 10000.0
+	idwalNonDynamiteCapPerSecond = 4.0
+	#The Powder Shaft's rising slabs: how many times faster one goes up with a player standing on it
+	#(2.4; at most 0.3 blocks a tick whatever this says; 1.0 turns it off). It speeds up and slows down
+	#again over the ticks below; a rescue slab's quick rise out of the lava stays as it is.
+	#PL: Plyty w Szybie Prochowym: ile razy szybciej plynie w gore plyta, na ktorej stoi gracz (2.4;
+	#najwyzej 0,3 bloku/tick niezaleznie od tego; 1.0 wylacza). Przyspiesza i zwalnia w tylu tickach,
+	#ile nizej; szybki wyrzut plyty ratunkowej z lawy bez zmian.
+	#Range: 1.0 ~ 6.0
+	idwalSlabRiderBoost = 2.4
+	#... the ticks it takes to come up to that speed (and back down once nobody stands on it).
+	#PL: ... w ilu tickach dochodzi do tej predkosci (i wraca, gdy nikt na niej nie stoi).
+	#Range: 1 ~ 200
+	idwalSlabRiderBoostTicks = 12
+	#The Powder Shaft's rising slabs: how fast an empty one of the middling tempo rises (blocks a tick;
+	#the slow and quick tempos 0.8 and 1.2 of it; Idwal's second and third phase x1.2 / x1.4).
+	#0.10 = 2 blocks a second, up to the lowest bridge in some 7 s. A rescue slab's quick rise as it is.
+	#PL: Plyty w Szybie Prochowym: jak szybko wznosi sie pusta plyta srednia (bloki/tick; wolna i szybka
+	#0,8 i 1,2 tego; 2. i 3. faza Idwala x1,2 / x1,4). 0,10 = 2 bloki/s, do najnizszego mostu ok. 7 s.
+	#Szybki wyrzut plyty ratunkowej bez zmian.
+	#Range: 0.01 ~ 0.3
+	idwalSlabBaseSpeed = 0.1
+	#Idwal the Exile: what his own stick's blast does to a player at its middle (falling to 30% at the
+	#radius below; grown with a party as his other blows). Armour and blast protection take off it,
+	#but never more than 60%.
+	#PL: Idwal Wygnaniec: ile zabiera graczowi wybuch jego dynamitu w srodku (do 30% na promieniu nizej;
+	#rosnie z druzyna jak inne jego ciosy). Zbroja i ochrona przed wybuchami zmniejszaja, ale najwyzej o 60%.
+	#Range: 0.0 ~ 200.0
+	idwalDynamiteDamagePlayer = 14.0
+	#... how hard it throws a player away (blocks a tick, sideways; up 0.6 of it; half at the radius).
+	#PL: ... jak mocno odrzuca gracza (bloki/tick w bok; w gore 0,6 tego; na promieniu polowa).
+	#Range: 0.0 ~ 5.0
+	idwalDynamiteKnockback = 1.6
+	#... how far from it a player is still struck (blocks).
+	#PL: ... do jakiej odleglosci od wybuchu gracz dostaje (bloki).
+	#Range: 1.0 ~ 12.0
+	idwalDynamiteRadius = 4.5
+
+#The Herald of Winter. Must match across a server.
+[herald]
+	#After a raid is won, if a player who has slain Velkhar stands in the village, a frost storm
+	#is born by it and the Herald of Winter comes out of it on his dragon.
+	#PL: Po wygranym najezdzie, jesli w wiosce stoi gracz, ktory zabil Velkhara, przy wiosce
+	#rodzi sie mrozna burza i wylatuje z niej Herold Zimy na smoczycy.
+	heraldAfterRaids = true
+	#Seconds between two of Eira's Splinter Blasts in the first phase of the Herald's fight (each
+	#one opens a pair: the blast, then her dive - with her talons or with her frost breath, in turn).
+	#PL: Sekundy miedzy dwoma Splinter Blastami Eiry w 1. fazie walki z Heroldem (kazdy zaczyna
+	#kombinacje: pocisk, potem nurkowanie - na zmiane z pazurami albo z lodowym oddechem).
+	#Range: 2.0 ~ 120.0
+	eiraSplinterCooldownSeconds = 10.0
+	#Seconds between two of the Herald's Storm-Banner Thunders on his feet (phase 3).
+	#PL: Sekundy miedzy dwoma Gromami Proporca Herolda pieszo (faza 3).
+	#Range: 3.0 ~ 120.0
+	heraldThunderCooldownSeconds = 11.0
+	#The share of a blow the Herald takes while he stands within reach of his raised standard
+	#and it stands (break it: three blows). 1 = no ward.
+	#PL: Czesc ciosu, jaka Herold przyjmuje, gdy stoi w zasiegu swojego sztandaru, a ten stoi
+	#(trzy ciosy go lamia). 1 = bez oslony.
+	#Range: 0.0 ~ 1.0
+	heraldStandardWard = 0.35
+	#The share of a blow Eira takes on the ground in phase 2 between her open moments (after her
+	#breath, her scream, her leap - then 1.25). 1 = always open.
+	#PL: Czesc ciosu, jaka Eira przyjmuje na ziemi w 2. fazie poza swoimi oknami (po oddechu,
+	#krzyku, skoku - wtedy 1,25). 1 = zawsze otwarta.
+	#Range: 0.0 ~ 1.0
+	eiraGroundGuard = 0.65
+	#Ticks Eira's Egg must lie placed (its chunk loaded) before she hatches from it. 12000 = 10 minutes.
+	#PL: Ile tickow Jajo Eiry musi lezec postawione (przy zaladowanym chunku), zanim sie z niego wykluje.
+	#12000 = 10 minut.
+	#Range: 20 ~ 2000000
+	eiraEggHatchTicks = 12000
+	#Ticks a hatchling Eira takes to grow up (only while she is loaded). 120000 = 5 Minecraft days.
+	#Only a grown one takes a saddle.
+	#PL: Ile tickow piskle Eiry rosnie do doroslosci (tylko gdy jest zaladowane). 120000 = 5 dob
+	#Minecrafta. Siodlo przyjmuje dopiero dorosla.
+	#Range: 20 ~ 20000000
+	eiraGrowTicks = 120000
+	#Ticks a bite of meat brings a hatchling Eira's growth forward, per point of the meat's nutrition
+	#(a steak, 8 points, is 12000 = a tenth of the whole growth). Raw and cooked meat; not rotten flesh, not fish.
+	#PL: O ile tickow miecho przyspiesza dorastanie pisklecia Eiry za kazdy punkt odzywczosci
+	#(stek, 8 pkt = 12000 = jedna dziesiata calosci).
+	#Range: 0 ~ 1000000
+	eiraFeedTicksPerNutrition = 1500
+	#Ticks Eira is full after a bite of meat and takes none (1200 = one minute).
+	#PL: Ile tickow Eira jest syta po kesie miesa i nie bierze nastepnego (1200 = minuta).
+	#Range: 0 ~ 1000000
+	eiraFeedCooldownTicks = 1200
+	#Seconds between two Splinter Blasts her rider calls from a grown, saddled Eira of his own
+	#(the blast key, R by default).
+	#PL: Sekundy miedzy dwoma Splinter Blastami, ktore jezdziec wywoluje z siodla swojej doroslej
+	#Eiry (klawisz pocisku, domyslnie R).
+	#Range: 0.5 ~ 60.0
+	eiraRiderBlastCooldownSeconds = 3.5
+
+#A young tamed Eira (hatched from her egg) helping her owner in a fight while she grows. She strikes
+#only what her owner is fighting (what he struck or what struck him), never a player, nothing tamed,
+#none of her owner's pets. Her blows grow with her age between the values below. A grown Eira is untouched.
+#PL: Mloda oswojona Eira (wykluta z jaja) pomaga wlascicielowi w walce, coraz bardziej, im jest starsza.
+#Atakuje tylko to, z czym walczy wlasciciel (co on uderzyl albo co jego uderzylo), nigdy gracza,
+#niczego oswojonego, zadnego zwierzaka wlasciciela. Jej ciosy rosna z wiekiem miedzy wartosciami
+#ponizej. Doroslej Eiry to nie dotyczy.
+[eiraYoung]
+	#Does a young tamed Eira warn of foes and help her owner fight?
+	#PL: Czy mloda oswojona Eira ostrzega przed wrogami i pomaga wlascicielowi w walce?
+	helpEnabled = true
+	#Her growth (0 = just hatched, 1 = grown) from which she also spits an ice splinter at her owner's foe.
+	#PL: Wzrost (0 = swiezo wykluta, 1 = dorosla), od ktorego dodatkowo pluje lodowym odlamkiem we wroga
+	#wlasciciela.
+	#Range: 0.0 ~ 1.0
+	stage2Growth = 0.33
+	#Her growth from which she also breathes frost in a short cone and cries out to shield her owner
+	#when he is low on health. Below stage2Growth she only warns and bites.
+	#PL: Wzrost, od ktorego dodatkowo zieje mrozem w krotkim stozku i krzykiem oslania wlasciciela, gdy ten
+	#ma malo zycia. Ponizej stage2Growth tylko ostrzega i gryzie.
+	#Range: 0.0 ~ 1.0
+	stage3Growth = 0.66
+	#Blocks within which she warns of a hostile mob (a squeak, the mob glowing for 3 seconds). 0 = never.
+	#PL: Zasieg w blokach, w ktorym ostrzega przed wrogim mobem (pisk, mob podswietlony na 3 sekundy).
+	#0 = nigdy.
+	#Range: 0.0 ~ 48.0
+	warnRange = 12.0
+	#Her bite's damage just hatched.
+	#PL: Obrazenia ugryzienia swiezo wyklutej.
+	#Range: 0.0 ~ 100.0
+	biteDamageMin = 1.0
+	#Her bite's damage just before she is grown (between the two: by her growth).
+	#PL: Obrazenia ugryzienia tuz przed doroslosci (pomiedzy: wedlug wzrostu).
+	#Range: 0.0 ~ 100.0
+	biteDamageMax = 3.0
+	#Ticks between two of her bites (40 = 2 seconds).
+	#PL: Ticki miedzy dwoma ugryzieniami (40 = 2 sekundy).
+	#Range: 5 ~ 12000
+	biteCooldownTicks = 40
+	#Her ice splinter's damage at stage2Growth (it also slows for 2 seconds).
+	#PL: Obrazenia lodowego odlamka przy stage2Growth (do tego spowolnienie na 2 sekundy).
+	#Range: 0.0 ~ 100.0
+	spitDamageMin = 3.0
+	#Her ice splinter's damage just before she is grown.
+	#PL: Obrazenia lodowego odlamka tuz przed doroslosci.
+	#Range: 0.0 ~ 100.0
+	spitDamageMax = 4.5
+	#Ticks between two of her splinters (100 = 5 seconds).
+	#PL: Ticki miedzy dwoma odlamkami (100 = 5 sekund).
+	#Range: 10 ~ 12000
+	spitCooldownTicks = 100
+	#Her frost breath's damage at stage3Growth (once to each foe in the cone; it also slows).
+	#PL: Obrazenia mroznego oddechu przy stage3Growth (raz kazdemu wrogowi w stozku; do tego spowolnienie).
+	#Range: 0.0 ~ 100.0
+	breathDamageMin = 5.0
+	#Her frost breath's damage just before she is grown.
+	#PL: Obrazenia mroznego oddechu tuz przed doroslosci.
+	#Range: 0.0 ~ 100.0
+	breathDamageMax = 6.0
+	#Ticks between two of her frost breaths (200 = 10 seconds).
+	#PL: Ticki miedzy dwoma mroznymi oddechami (200 = 10 sekund).
+	#Range: 20 ~ 12000
+	breathCooldownTicks = 200
+	#Her owner's share of health under which she cries out to shield him (from stage3Growth):
+	#Resistance I for 5 seconds and Absorption I (2 golden hearts) for 10 seconds. 0 = never.
+	#PL: Czesc zycia wlasciciela, ponizej ktorej krzykiem go oslania (od stage3Growth): Odpornosc I
+	#na 5 sekund i Pochlanianie I (2 zlote serca) na 10 sekund. 0 = nigdy.
+	#Range: 0.0 ~ 1.0
+	guardOwnerHealth = 0.3
+	#Ticks between two of her shielding cries (1200 = 60 seconds).
+	#PL: Ticki miedzy dwoma oslaniajacymi krzykami (1200 = 60 sekund).
+	#Range: 20 ~ 72000
+	guardCooldownTicks = 1200
+
+#Flying a grown, saddled Eira of your own: her dive, her turn, and what her rider sees and hears.
+#The camera settings are read on each player's own client.
+#PL: Lot na wlasnej, doroslej, osiodlanej Eirze: nurkowanie, skret oraz to, co jezdziec widzi i slyszy.
+#Ustawienia kamery czyta klient kazdego gracza.
+[eiraRide]
+	#Her top speed in a dive (look down with forward held), times her plain flying speed (0.95 blocks a tick).
+	#Climbing out of a dive spends the speed as height, without a wingbeat while it lasts.
+	#PL: Najwieksza predkosc w nurkowaniu (patrz w dol, trzymajac naprzod) jako wielokrotnosc zwyklej
+	#predkosci lotu (0,95 bloku na tick). Wznoszenie po nurkowaniu zamienia predkosc na wysokosc bez machania.
+	#Range: 1.0 ~ 3.0
+	diveSpeedMultiplier = 1.8
+	#How lazily she follows her rider's look: 0 = at once (the old stiff turn), 1 = very slowly.
+	#PL: Jak leniwie podaza za spojrzeniem jezdzca: 0 = od razu (dawny sztywny skret), 1 = bardzo wolno.
+	#Range: 0.0 ~ 1.0
+	turnInertia = 0.55
+	#Does her rider's view move with her (the roll in turns, the shake, the wider view in a dive)?
+	#Turn off if flying makes you feel sick.
+	#PL: Czy widok jezdzca porusza sie razem z nia (przechyl w zakretach, drzenie, szerszy widok w nurkowaniu)?
+	#Wylacz, jesli od lotu robi ci sie niedobrze.
+	cameraEffects = true
+	#The share of her bank in a turn her rider's view takes (her own bank is up to 38 degrees). 0 = none.
+	#PL: Jaka czesc jej przechylu w zakrecie przejmuje widok jezdzca (jej przechyl do 38 stopni). 0 = zaden.
+	#Range: 0.0 ~ 1.0
+	cameraRoll = 0.3
+	#Degrees the field of view widens at her top speed in a dive (smoothly with the speed). 0 = none.
+	#PL: O ile stopni pole widzenia poszerza sie przy najwiekszej predkosci nurkowania (plynnie z predkoscia).
+	#0 = wcale.
+	#Range: 0.0 ~ 40.0
+	fovMax = 25.0
+	#Strength of the view's shake in a fast flight and as she lands (1 = as made, 0 = none).
+	#PL: Sila drzenia widoku w szybkim locie i przy ladowaniu (1 = jak zaprojektowano, 0 = brak).
+	#Range: 0.0 ~ 2.0
+	shake = 1.0
+	#Wind streaks at the edges of the screen at great speed.
+	#PL: Smugi wiatru na brzegach ekranu przy duzej predkosci.
+	speedLines = true
+	#The wind's rush, louder as she flies faster.
+	#PL: Szum wiatru, glosniejszy, im szybciej leci.
+	windSound = true
+
+#The Stormcrown's fight. Must match across a server.
+#PL: Walka z Korona Burzy.
+[stormcrown]
+	#Does the Stormcrown spit out a Stillbow and a Rimeweaver from its crystal while its fight goes on?
+	#They are the citadel's, hunt only in its Sanctum, drop nothing and vanish when the fight ends.
+	#PL: Czy Korona Burzy w trakcie walki wypluwa z krysztalu Cichego Luka i Szronotkacza? Sa cytadelowe,
+	#walcza tylko w Sanktuarium, nic nie upuszczaja i znikaja, gdy walka sie konczy.
+	addsEnabled = true
+	#Seconds of fighting between two spits (the clock waits while nobody is in the Sanctum).
+	#PL: Sekundy walki miedzy dwoma wypluciami (zegar stoi, gdy nikogo nie ma w Sanktuarium).
+	#Range: 5 ~ 600
+	addsIntervalSeconds = 45
+	#Most Stillbows of the crown's alive at once; with this many it spits no more of them.
+	#PL: Najwiecej zywych Cichych Lukow od Korony naraz; przy tylu nie wypluwa kolejnych.
+	#Range: 0 ~ 10
+	maxArchers = 3
+	#Most Rimeweavers (the court's priests) of the crown's alive at once.
+	#PL: Najwiecej zywych Szronotkaczy (kaplanow dworu) od Korony naraz.
+	#Range: 0 ~ 10
+	maxPriests = 3
+
+#The Bone Lord. Must match across a server.
+[boneLord]
+	#Does Elowen's music box, played in the Bone Lord's hall (or near him), make him and every Frost
+	#Skeleton in the hall dance for a moment? The box still plays only once.
+	#PL: Czy pozytywka Elowen zagrana w sali Wladcy Kosci (albo przy nim) kaze jemu i wszystkim Mroznym
+	#Szkieletom w sali na chwile zatanczyc? Pozytywka nadal gra tylko raz.
+	danceEnabled = true
+	#How long the dance lasts (seconds). They take blows as usual, and strike nothing.
+	#PL: Ile trwa taniec (sekundy). Obrazenia przyjmuja normalnie, sami nie atakuja.
+	#Range: 0.5 ~ 20.0
+	danceSeconds = 3.5
+
+#The wild Shades (Ciene) of the caves. Must match across a server.
+[shade]
+	#Allows wild Shades to spawn on their own in the dark underground (ShadeEntity.checkShadeSpawnRules). Today NO biome
+	#modifier offers them (shade_caves was removed 24.11.2026), so this switch changes nothing in the world: Shades live in the
+	#citadel's nests. The Shade Husk drops from every Shade without an owner (6% + looting), so from those nests.
+	#PL: Pozwala dzikim Cieniom pojawiac sie samym w ciemnosci pod ziemia. Obecnie zaden biome modifier ich nie oferuje
+	#(shade_caves usuniety 24.11.2026), wiec przelacznik niczego nie zmienia: Cienie sa w gniazdach cytadeli.
+	#Shade Husk wypada z kazdego Cienia bez wlasciciela (6% + looting), czyli z tych gniazd.
+	caveSpawn = true
+	#Highest Y (block) at which a wild Shade may spawn on its own (natural spawn only; none happens today, see caveSpawn).
+	#PL: Najwyzsze Y naturalnego spawnu dzikiego Cienia (dotyczy tylko spawnu naturalnego, ktorego obecnie nie ma - patrz caveSpawn).
+	#Range: -64 ~ 320
+	maxY = 56
+	#Brightest block light in which a wild Shade will still spawn on its own (natural spawn only; none happens today). 0 = total dark.
+	#PL: Najjasniejsze swiatlo blokow naturalnego spawnu dzikiego Cienia (obecnie spawnu naturalnego nie ma). 0 = calkowita ciemnosc.
+	#Range: 0 ~ 15
+	maxBlockLight = 3
+
+#The wild Frostmaw hounds of the winter forests (biome tag frozen_dominion:has_wild_frostmaw). Must match across a server.
+[wildFrostmaw]
+	#Besides the few placed with a new chunk, every so often one more is brought to a player walking in those
+	#forests (vanilla only does this every 20 s, and only if the animals' share of the mob cap is not full).
+	#False: only the chunk generation brings them.
+	#PL: Oprocz kilku stawianych przy generacji chunka, co jakis czas dochodzi kolejny do gracza idacego po tych
+	#lasach (vanilla robi to tylko co 20 s i tylko gdy pula zwierzat nie jest pelna). False: tylko generacja chunka.
+	liveSpawn = true
+	#Ticks between tries for each player (20 ticks = 1 second).
+	#PL: Ticki miedzy probami dla kazdego gracza (20 tickow = 1 sekunda).
+	#Range: 20 ~ 12000
+	intervalTicks = 200
+	#No new wild hound while this many already stand within 96 blocks of the player (about one per 28 chunks of
+	#forest at 4). 0: none ever added while walking.
+	#PL: Zadnego nowego dzikiego psa, gdy tylu juz stoi w promieniu 96 blokow od gracza (przy 4 okolo jeden na 28
+	#chunkow lasu). 0: zadnych dochodzacych w marszu.
+	#Range: 0 ~ 40
+	localCap = 4
+
+#Who lives in the caves, by depth (entity/CaveSpawn). Must match across a server.
+[cave]
+	#UNUSED - this switch does nothing (the cave spawn was removed; the key stays so old configs do not break).
+	#Wild Frostmaw hounds live in snowy taigas and groves (biome modifier wild_frostmaw.json).
+	#PL: NIEUZYWANE - przelacznik niczego nie robi (spawn w jaskiniach usunieto; klucz zostaje, by nie psuc starych configow).
+	#Dzikie psy Frostmaw wystepuja w snieznych tajgach i gajach (biome modifier wild_frostmaw.json).
+	houndSpawn = true
+	#UNUSED - this switch does nothing (the cave spawn was removed 24.11.2026; the key stays so old configs do not break).
+	#Stillbow archers hold the citadel (Stormcrown brood, Velkhar's tower) and come from spawn eggs; none walk the caves.
+	#PL: NIEUZYWANE - przelacznik niczego nie robi (spawn w jaskiniach usunieto 24.11.2026; klucz zostaje, by nie psuc starych configow).
+	#Lucznicy Stillbow pilnuja cytadeli (leg Korony Burzy, wieza Velkhara) i pojawiaja sie z jajek; po jaskiniach nie chodza.
+	archerSpawn = true
+
+#The Stillbow's bow bash: a hunter or a scout (never the marksman) caught at arm's length may strike with
+#its bow once, then hop back and shoot again. Must match across a server.
+#PL: Cios lukiem Stillbowa: lowca albo zwiadowca (nigdy strzelec wyborowy) dopadniety z bliska moze raz
+#uderzyc lukiem, potem odskakuje i strzela dalej.
+[archerBash]
+	#Does a Stillbow (hunter, scout) strike with its bow at whoever stands within about two blocks?
+	#PL: Czy Stillbow (lowca, zwiadowca) uderza lukiem kogos, kto stoi blizej niz okolo dwa bloki?
+	enabled = true
+	#The chance, rolled once a second while someone stands that close and the bash is ready, that it strikes.
+	#PL: Szansa, losowana raz na sekunde, gdy ktos stoi tak blisko, a cios jest gotowy, ze lucznik uderzy.
+	#Range: 0.0 ~ 1.0
+	chance = 0.35
+	#The bash's damage as a share of that archer's ordinary aimed arrow (the hunter's 5, the scout's 3):
+	#0.35 is about a third - a heart or less before difficulty; no effects, a light shove.
+	#PL: Obrazenia ciosu jako czesc zwyklej strzaly tego lucznika (lowca 5, zwiadowca 3): 0,35 to okolo
+	#jednej trzeciej - serce albo mniej przed poziomem trudnosci; bez efektow, lekkie odepchniecie.
+	#Range: 0.0 ~ 3.0
+	damage = 0.35
+	#Ticks after a bash before the same archer may bash again (140 = 7 seconds).
+	#PL: Ile tickow po ciosie, zanim ten sam lucznik moze uderzyc znowu (140 = 7 sekund).
+	#Range: 20 ~ 2400
+	cooldown = 140
+
+#The Winter Owl, the tameable owl of the snowy taiga. Must match across a server.
+[owl]
+	#A tamed owl hoots when a hostile creature closes on its owner unseen or sets on them, and
+	#the creature glows for 4 seconds (bosses never).
+	#PL: Oswojona sowa huka, gdy wrogi stwor zbliza sie do wlasciciela niezauwazony albo go
+	#atakuje, a stwor swieci przez 4 sekundy (bossowie nigdy).
+	alert = true
+	#How far round its owner (blocks) the owl watches for them.
+	#PL: Jak daleko wokol wlasciciela (bloki) sowa wypatruje wrogow.
+	#Range: 4 ~ 48
+	alertRadius = 20
+	#A following owl stoops on what fights its owner: 2 damage every 3 seconds, at most three
+	#times on one creature (never bosses, players, tamed or peaceful creatures).
+	#PL: Sowa, ktora podaza za wlascicielem, nurkuje na to, co z nim walczy: 2 obrazenia co
+	#3 sekundy, najwyzej trzy razy na jednego stwora (nigdy bossy, gracze, oswojone, spokojne).
+	combat = true
+	#How much of a fall's damage the owl takes off whoever has it on their shoulder (it
+	#leaves at least one heart, never more than the fall would). 0 turns it off.
+	#PL: Ile obrazen od upadku sowa zdejmuje temu, kto ma ja na ramieniu (zostawia co
+	#najmniej serce). 0 wylacza.
+	#Range: 0.0 ~ 1.0
+	fallReduction = 0.4
+	#Owl post: a sealed Winter Letter given to a tamed owl is carried to the player named on
+	#it, in any dimension, or kept for them until they next log in.
+	#PL: Poczta sow: zapieczetowany Zimowy List dany oswojonej sowie leci do gracza z jego
+	#nazwy, w dowolnym wymiarze, albo czeka na niego do nastepnego logowania.
+	mail = true
+	#Seconds an owl rests after carrying a letter before it takes the next.
+	#PL: Ile sekund sowa odpoczywa po liscie, zanim wezmie nastepny.
+	#Range: 0 ~ 3600
+	mailCooldownSeconds = 300
+	#Letters kept for one player who is away; past that, the owl brings the letter back.
+	#PL: Ile listow czeka na jednego nieobecnego gracza; ponad to sowa wraca z listem.
+	#Range: 1 ~ 64
+	mailboxSize = 8
+	#May a player send a letter to themselves (a way of carrying things far away)?
+	#PL: Czy gracz moze wyslac list do siebie (sposob na przenoszenie rzeczy na odleglosc)?
+	mailToSelf = false
+
+#Rare worn Everfrost spoils off the garrison: Frostbound Sentinel (a piece of armour, and a sword,
+#each rolled apart), Stillbow (the bow), Rimeweaver (the Rimebound Focus). Only for a kill by a player
+#(or his arrow, spell or pet), never a wild one out of an egg or a command.
+#PL: Rzadkie zuzyte czesci Everfrost z garnizonu: Straznik (czesc zbroi i osobno miecz), Stillbow (luk),
+#Rimeweaver (Rimebound Focus). Tylko po zabiciu przez gracza (lub jego strzale, czar, pupila).
+[drops]
+	#Turn the rare worn spoils on or off.
+	#PL: Wlacza lub wylacza te drop.
+	enabled = true
+	#Chance of a worn piece of Everfrost armour off a Frostbound Sentinel (0.01 = 1%).
+	#PL: Szansa na kazdy z rzadkich dropow (0,01 = 1%).
+	#Range: 0.0 ~ 1.0
+	rareEverfrostChance = 0.01
+	#Chance that a Frostbound Sentinel / Stillbow / Rimeweaver is a CARRIER: holds an Everfrost Sword /
+	#Everfrost Bow / Rimebound Focus in its hand (rolled once, at its first tick) and always drops it, worn,
+	#when a player kills it. Looting does not change it.
+	#PL: Szansa, ze Straznik / Stillbow / Rimeweaver jest NOSICIELEM: trzyma w reku miecz / luk Everfrost /
+	#Rimebound Focus (losowane raz, w pierwszym ticku) i zawsze go upuszcza, zuzyty, gdy zabije go gracz.
+	#Range: 0.0 ~ 1.0
+	carryChance = 0.01
+	#Added to the chance for each level of Looting (0.005 = half a percentage point).
+	#PL: Dodawane do szansy za kazdy poziom Grabiezy (0,005 = pol punktu procentowego).
+	#Range: 0.0 ~ 1.0
+	lootingBonusPerLevel = 0.005
+	#The spoil comes worn: damage is a random share of its durability from this...
+	#PL: Przedmiot wypada zuzyty: uszkodzenie to losowa czesc wytrzymalosci od tej wartosci...
+	#Range: 0.0 ~ 0.99
+	damagedMin = 0.5
+	#...to this (0.75 leaves a quarter of its life at worst).
+	#PL: ...do tej (0,75 zostawia w najgorszym razie cwierc zycia).
+	#Range: 0.0 ~ 0.99
+	damagedMax = 0.75
+
+#The Dragonrime breastplate. Must match across a server.
+[dragonrime]
+	#The Dragonrime breastplate glides as an elytra does: a point of its durability a second
+	#in the air, never the last one (it stops flying instead of breaking).
+	#PL: Napiersnik Dragonrime szybuje jak elytra: punkt wytrzymalosci na sekunde lotu,
+	#nigdy ostatni (przestaje latac zamiast sie zepsuc).
+	flight = true
+	#May firework rockets boost a flight on the Dragonrime breastplate? Off: a rocket used in
+	#the air with it does nothing (gliding only).
+	#PL: Czy rakiety fajerwerkowe przyspieszaja lot na napiersniku Dragonrime? Wylaczone:
+	#rakieta uzyta w locie nic nie robi (tylko szybowanie).
+	flightRockets = true
+
+#Maren's Ember (the Hearth Amulet): the ember burns down only while it holds something off. Must match across a server.
+[hearth]
+	#Does the ember burn down while it holds off the Stormcrown's Chill or powder snow? Off: it never
+	#burns down (it still protects while above 0).
+	#PL: Czy zar gasnie, gdy chroni przed Chlodem Korony Burzy i sypkim sniegiem? Wylaczone: nie gasnie.
+	drainEnabled = true
+	#Ticks per point of ember while it holds off the Stormcrown's Chill (96 = a full ember lasts about 8 minutes).
+	#PL: Ticki na punkt zaru, gdy chroni przed Chlodem Korony Burzy (96 = pelny zar na ok. 8 minut).
+	#Range: 1 ~ 100000
+	drainChillTicks = 96
+	#The same inside an active Frost Heart's room (40 = a full ember lasts about 3.3 minutes). The Heart's own
+	#freezing the ember does NOT hold off - it only hastens the burning.
+	#PL: To samo w pokoju aktywnego Serca Mrozu (40 = pelny zar na ok. 3,3 min). Zamarzania od Serca zar NIE odpiera.
+	#Range: 1 ~ 100000
+	drainHeartChillTicks = 40
+	#Ticks per point of ember while it holds off freezing in powder snow (20 = a point a second).
+	#PL: Ticki na punkt zaru, gdy chroni przed zamarzaniem w sypkim sniegu (20 = punkt na sekunde).
+	#Range: 1 ~ 100000
+	drainPowderTicks = 20
+	#The ember burns this many times faster while it holds off the Stormcrown's Chill - which lies only on the
+	#citadel, all of it (user, 25.11.2026: ~20% faster; 1.0 = off). Applies to drainChillTicks and
+	#drainHeartChillTicks, not to powder snow outside. 96 ticks/point = 80, 40 = 33.3 at 1.2.
+	#PL: Mnoznik tempa gasniecia zaru, gdy chroni przed Chlodem Korony (Chlod lezy tylko na cytadeli, w calej).
+	#1.2 = ok. 20% szybciej, 1.0 = wylaczone. Dotyczy drainChillTicks i drainHeartChillTicks, nie sypkiego sniegu.
+	#Range: 0.1 ~ 10.0
+	citadelDrainMultiplier = 1.2
+	#Points of ember a second by a fire, a campfire, a Frost Shrine or in the expedition's camp
+	#(3 = from nothing to full in about 33 seconds).
+	#PL: Punkty zaru na sekunde przy ogniu, ognisku, Kapliczce Szronu i w obozie wyprawy.
+	#Range: 1 ~ 100
+	chargePerSecond = 3
+	#A rising from a Vigil Shard raises the WORN Hearth Amulet's ember to at least this (user, 24.11.2026: back to 40/100).
+	#An ember above it is left as it is; 0 = a rising does not touch the ember.
+	#PL: Odrodzenie z Vigil Shardem podnosi zar NOSZONEGO Amuletu Ogniska co najmniej do tej wartosci (40/100).
+	#Zar wyzszy zostaje bez zmian; 0 = odrodzenie nie rusza zaru.
+	#Range: 0 ~ 100
+	vigilEmberFloor = 40
+	#Ember a food gives, over the datapack's table (data/<ns>/hearth_food/*.json): "item=points" or
+	#"#tag=points", e.g. "minecraft:cooked_beef=8", "#frozen_dominion:ember_food_feast=40". An item
+	#named here takes exactly these points (0 = none), whatever the datapack says. Empty: the datapack only.
+	#PL: Zar z jedzenia ponad tabela datapacka: "przedmiot=punkty" albo "#tag=punkty". Wpis z configu
+	#wygrywa z datapackiem (0 = nic). Pusta lista: tylko datapack.
+	food = []
+
+#The Wedding Coin and the well in the citadel's yard. Must match across a server.
+#PL: Moneta weselna i studnia na dziedzincu cytadeli.
+[weddingWell]
+	#Chance of a Wedding Coin in the expedition camp's chest (0 = never).
+	#PL: Szansa na monete weselna w skrzyni obozu wyprawy (0 = nigdy).
+	#Range: 0.0 ~ 1.0
+	campChance = 0.4
+	#Chance of a Wedding Coin in a battlefield's chest - for an add-on's loot modifier of type
+	#frozen_dominion:wedding_coin with "source": "battlefield" (this mod has no battlefield of its own).
+	#PL: Szansa na monete w skrzyni pobojowiska - dla modyfikatora lupu dodatku (sam mod pobojowisk nie ma).
+	#Range: 0.0 ~ 1.0
+	battlefieldChance = 0.25
+	#Bridesmaid's Ribbon worn: chance that a trade with a villager or with Gwyn costs nothing.
+	#PL: Wstazka druhny: szansa, ze wymiana z wiesniakiem albo z Gwynem nic nie kosztuje.
+	#Range: 0.0 ~ 1.0
+	ribbonFreeTrade = 0.2
+	#Chance that a wild Winter Owl lets a Wedding Coin fall (one roll for each player and owl,
+	#after standing near it for 5 seconds - the same moment its lost letters roll).
+	#PL: Szansa, ze dzika Sowa Zimowa upusci monete (jedno losowanie na gracza i sowe).
+	#Range: 0.0 ~ 1.0
+	owlChance = 0.3
+	#Ticks between the coin sinking into the well's ice and the well's answer.
+	#PL: Ile tickow od zatoniecia monety do odpowiedzi studni.
+	#Range: 10 ~ 200
+	answerTicks = 40
+
+#Hallevin's Smoked Glass: a charm against the Lamplighter's glare. Must match across a server.
+#PL: Okopcone szkielko Hallevina: amulet na oslepienie od Latarnika.
+[hallevinsGlass]
+	#Chance of the glass in the expedition camp's barrel under the awning (0 = never).
+	#PL: Szansa na szkielko w beczce pod daszkiem w obozie wyprawy (0 = nigdy).
+	#Range: 0.0 ~ 1.0
+	campChance = 0.3
+
+#The King's Sledge. Must match across a server.
+#PL: Sanie Krola.
+[sledge]
+	#A tamed wolf or Frostmaw named Rudolf (or Rudolph) in the sledge's harness lets it fly (its driver: Space up,
+	#Left Ctrl down). False keeps every sledge on the ground, Rudolf or not.
+	#PL: Oswojony wilk albo Frostmaw o imieniu Rudolf w zaprzegu pozwala saniom latac. False: sanie
+	#zawsze na ziemi.
+	rudolfFlight = true
+	#How high over the ground (or water) under it a flying sledge may climb, in blocks.
+	#PL: Jak wysoko nad ziemia (albo woda) pod soba moga wzniesc sie latajace sanie, w blokach.
+	#Range: 4 ~ 127
+	flightHeight = 40
+

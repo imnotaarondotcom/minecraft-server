@@ -1,0 +1,104 @@
+
+#天地乖離·開闢之星设置
+[ea]
+	#是否破坏断层路径上的方块
+	damageBlocks = true
+	#断层长度，单位方块；实际最短为 256 格
+	#Range: 16 ~ 256
+	riftLength = 256
+	#断层对生物造成的伤害；默认值足以击杀伏守者
+	#Range: 1 ~ 100000
+	riftDamage = 1200
+	#技能冷却，单位 tick（r346 已移除 EA 冷却，此项保留相容）
+	#Range: 0 ~ 12000
+	cooldownTicks = 0
+	#第一段咏唱时间，单位 tick；默认 8.2 秒
+	#Range: 40 ~ 600
+	chantOneTicks = 164
+	#第二段咏唱、三节逆向旋转与举手时间，单位 tick；默认 15.8 秒
+	#Range: 20 ~ 600
+	chantTwoTicks = 316
+	#第三段咏唱与前伸时间，单位 tick；默认 2.3 秒，结束时发射
+	#Range: 20 ~ 160
+	chantThreeTicks = 46
+	#第三阶段螺旋断层持续时间，单位 tick
+	#Range: 40 ~ 360
+	beamTicks = 140
+	#光束收尾停留时间，单位 tick
+	#Range: 20 ~ 240
+	finishTicks = 76
+	#光束和破坏范围半径，单位方块
+	#Range: 2 ~ 16
+	beamRadius = 6
+	#宝具伤害是否连模组自订的减伤与免伤一起穿透
+	#开启后：其它模组在 LivingAttack/Hurt/Damage 事件里削减或取消的伤害会被还原；
+	#在 hurt 或 setHealth 里直接乘系数的减伤，会在结算后把差额补打回去。
+	#另外会自动把伤害类型加进 EEEAB's Mobs 的 bypasses_damage_adapt / damage_cap / hurt_reduction 标签。
+	#关掉后只保留原版的护甲 / 抗性提升 / 保护附魔 / 无敌 / 盾牌穿透。
+	pierceModReductions = true
+	#补差仍打不动时，是否直接写目标血量作为最后兜底
+	#只对非玩家、非末影龙生物生效；会补上击杀归属，血量见底时调用目标自己的 die。
+	#若担心误伤某模组的免伤 NPC，可以关掉。
+	forceTrueDamage = true
+	#是否连原版受击无敌帧一起无视
+	#开启后同一 tick 的齐射、以及持续光束的每一 tick 都会打出完整伤害，
+	#整体强度会显著变高。默认关，保持原版受击节奏。
+	ignoreInvulnerabilityFrames = false
+	#手持乖離劍 EA 时是否获得创造模式同款飞行能力
+	#只打开玩家自己的飞行开关（连按空格切换飞行、悬停、飞行速度都走原版逻辑），
+	#不会切换游戏模式；创造 / 旁观或其它模组已经给过的飞行不会被接管、也不会被撤掉。
+	flightWhileHoldingEa = true
+
+#誓約勝利之劍（Excalibur）设置
+[excalibur]
+	#續力时间，单位 tick；默认 234（11.70 秒，与 saber-excalibur1.ogg 完全等长）
+	#續满后继续按住不会自动施放，续力特效会一直保留到放开为止。
+	#Range: 20 ~ 1200
+	chargeTicks = 234
+	#光炮奔流命中生物的伤害基准（参考誓约胜利之剑的对城宝具定位）
+	#与乖离剑同一套结算：无视抗性/护甲/减伤，持续光束按基准的 1/6 逐 tick 结算。
+	#r291 起基准由 2000 提到 4500，整条光束打完的总伤害约为基准的 2.5 倍。
+	#Range: 1 ~ 100000
+	damage = 4500
+	#黄金奔流持续时间，单位 tick；默认 90（4.5 秒）
+	#放开后先在原地蓄势 48 tick（2.4 秒，第二段音效射出的那一刻）才喷出奔流。
+	#Range: 10 ~ 400
+	beamTicks = 90
+	#光炮之后的撞击收尾时间，单位 tick；默认 110（5.5 秒）
+	#只保留落点巨型爆炸、蘑菇云与沿途焦痕光屑；第二段音频已裁成 13 秒，
+	#不再等待射完之后的头顶漩涡、红弧、光球、引爆与十字天象。
+	#Range: 0 ~ 1200
+	aftermathTicks = 110
+	#光炮长度，单位方块（数十公尺）；默认 160，贯穿小～中型山体
+	#Range: 16 ~ 320
+	beamLength = 160
+	#光炮与焦痕半宽，单位方块；13 = 宽 26 格，可清出山体级通道
+	#Range: 1 ~ 40
+	beamHalfWidth = 13
+	#光炮与焦痕半高，单位方块；9 = 高 18 格，可覆盖山坡与山顶
+	#Range: 1 ~ 24
+	beamHalfHeight = 9
+	#技能冷却，单位 tick；默认 700（35 秒，覆盖续力与整段撞击演出）
+	#Range: 20 ~ 12000
+	cooldownTicks = 700
+	#光炮是否沿途蒸发非基岩方块（犁出宽 26、高 18 格的发光深槽）
+	damageBlocks = true
+
+#永久·遙遠的勝利之劍（借物施放）设置
+[remoteVictory]
+	#借物續力时间；默认 154 tick，约等于 fake1 音效的 7.72 秒
+	#Range: 20 ~ 1200
+	chargeTicks = 154
+	#fake2 起播后到射出的延迟；默认 100 tick，即第 5 秒
+	#Range: 20 ~ 600
+	fireDelayTicks = 100
+	#借物技能冷却；默认 300 tick，即 15 秒
+	#Range: 20 ~ 12000
+	cooldownTicks = 300
+	#借物施放固定耐久消耗；默认 150
+	#Range: 1 ~ 100000
+	durabilityCost = 150
+	#所有原版宝箱加入记录书的概率百分比；默认 10
+	#Range: 0 ~ 100
+	lootPercent = 10
+

@@ -1,0 +1,9 @@
+libraries/
+logs/
+crash-reports/
+forge-*-installer.jar
+forge-*-shim.jar
+server-*.jar
+world/session.lock
+*.log
+*.tmp
